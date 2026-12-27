@@ -55,7 +55,7 @@
 <div class="container">
   <div class="banner-wrap">
     <div class="banner" id="bannerBox">
-      <img id="skyBanner" src="image_7d6dadb6.jpg" alt="Окна домов">
+      <img id="skyBanner" src="day.png" alt="Окна домов">
       <div class="time-badge" id="timeBadge">Загрузка...</div>
     </div>
   </div>
@@ -88,10 +88,10 @@
     const badge = document.getElementById('timeBadge');
 
     if (hour >= 7 && hour < 20) {
-      banner.src = 'image_7d6dadb6.jpg';
+      banner.src = 'day.png';
       badge.textContent = '☀️ День в Окнах';
     } else {
-      banner.src = 'image_85bf9e66.jpg';
+      banner.src = 'night.png';
       badge.textContent = '🌙 Ночь в Окнах';
     }
   }
