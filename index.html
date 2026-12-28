@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ОКНА — твой ночной и дневной чат</title>
+<title>ОКНА — мой вайбкодинг сайт</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
-  body { background-color: #f4f7f9; color: #1e293b; display: flex; justify-content: center; padding: 24px 16px; min-height: 100vh; }
+  body { background-color: #f4f7f9; color: #1e293b; display: flex; justify-content: center; align-items: center; padding: 24px 16px; min-height: 100vh; }
   .container { width: 100%; max-width: 780px; background: #ffffff; border-radius: 18px; box-shadow: 0 4px 24px rgba(15, 23, 42, 0.06); display: flex; flex-direction: column; overflow: hidden; border: 1px solid #e2e8f0; }
 
   /* Парящая полная картинка с закруглёнными углами */
@@ -19,35 +19,22 @@
     font-size: 12px; padding: 5px 12px; border-radius: 20px; backdrop-filter: blur(4px);
   }
 
-  /* Заголовок */
-  .welcome-hero { padding: 22px 24px 18px; text-align: center; background: #ffffff; border-bottom: 1px solid #e2e8f0; }
-  .brand-name { font-size: 13px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; color: #0284c7; margin-bottom: 6px; }
+  /* Главный заголовок */
+  .welcome-hero { padding: 26px 24px 22px; text-align: center; background: #ffffff; border-bottom: 1px solid #e2e8f0; }
   .welcome-title {
     font-size: 28px; font-weight: 800; letter-spacing: -0.5px;
     background: linear-gradient(90deg, #0284c7 0%, #0d9488 100%);
     -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    margin-bottom: 8px;
   }
-  .welcome-sub { font-size: 14px; color: #64748b; }
 
-  /* Окно чата */
-  .chat-box { flex: 1; padding: 20px 24px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; min-height: 220px; max-height: 360px; background: #fafbfc; }
-  .msg { max-width: 80%; padding: 10px 14px; border-radius: 12px; font-size: 14px; line-height: 1.4; word-wrap: break-word; }
-  .msg.me { align-self: flex-end; background: #e0f2fe; color: #0f172a; border: 1px solid #bae6fd; border-bottom-right-radius: 2px; }
-  .msg.system { align-self: center; background: #ffffff; border: 1px solid #e2e8f0; color: #64748b; font-size: 12px; text-align: center; border-radius: 20px; padding: 6px 14px; }
-  .msg-time { font-size: 10px; color: #64748b; margin-top: 4px; text-align: right; }
-
-  /* Поле ввода */
-  .input-area { padding: 14px 20px; background: #ffffff; border-top: 1px solid #e2e8f0; display: flex; gap: 10px; }
-  .input-area input { flex: 1; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 14px; outline: none; background: #f8fafc; }
-  .input-area input:focus { border-color: #0d9488; background: #ffffff; }
-  .btn-send { padding: 10px 20px; border: none; border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer; background: linear-gradient(90deg, #0284c7 0%, #0d9488 100%); color: #ffffff; }
-  .btn-send:hover { opacity: 0.9; }
-
-  /* Нижний блок с дорожной картой */
-  .roadmap-footer { padding: 16px 24px; background: #f8fafc; border-top: 1px solid #e2e8f0; text-align: center; }
-  .roadmap-footer p { font-size: 12px; color: #64748b; margin-bottom: 10px; font-weight: 600; }
-  .roadmap-footer img { max-width: 100%; height: auto; border-radius: 12px; border: 1px solid #e2e8f0; }
+  /* Чистая рабочая область */
+  .workspace { padding: 36px 24px; background: #fafbfc; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 180px; }
+  .welcome-pill {
+    background: #ffffff; border: 1px solid #e2e8f0; color: #475569;
+    font-size: 14px; font-weight: 500; text-align: center;
+    border-radius: 20px; padding: 10px 22px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+  }
 </style>
 </head>
 <body>
@@ -61,23 +48,11 @@
   </div>
 
   <div class="welcome-hero">
-    <div class="brand-name">ОКНА • OKNA</div>
-    <h1 class="welcome-title">Привет, это мой будущий чат!</h1>
-    <div class="welcome-sub">Место для тихих дневных и ночных бесед без регистрации</div>
+    <h1 class="welcome-title">Привет, это мой вайбкодинг сайт!</h1>
   </div>
 
-  <div class="chat-box" id="chatBox">
-    <div class="msg system">Добро пожаловать в «ОКНА». Напиши сообщение ниже, чтобы проверить работу.</div>
-  </div>
-
-  <div class="input-area">
-    <input type="text" id="msgInput" placeholder="Написать сообщение..." onkeypress="if(event.key==='Enter') sendMsg()">
-    <button class="btn-send" onclick="sendMsg()">Отправить</button>
-  </div>
-
-  <div class="roadmap-footer" id="roadmapBox">
-    <p>План развития проекта «ОКНА»:</p>
-    <img src="banner.png" alt="Дорожная карта">
+  <div class="workspace">
+    <div class="welcome-pill">Добро пожаловать в ОКНА</div>
   </div>
 </div>
 
@@ -97,26 +72,6 @@
   }
 
   updateSky();
-
-  function getTime() {
-    const now = new Date();
-    return now.getHours().toString().padStart(2, '0') + ':' + now.getMinutes().toString().padStart(2, '0');
-  }
-
-  function sendMsg() {
-    const input = document.getElementById('msgInput');
-    const text = input.value.trim();
-    if (!text) return;
-
-    const chatBox = document.getElementById('chatBox');
-    const div = document.createElement('div');
-    div.className = 'msg me';
-    div.innerHTML = `<div>${text}</div><div class="msg-time">${getTime()}</div>`;
-    
-    chatBox.appendChild(div);
-    chatBox.scrollTop = chatBox.scrollHeight;
-    input.value = '';
-  }
 </script>
 
 </body>
