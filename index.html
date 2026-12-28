@@ -4,80 +4,90 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ОКНА — личный сайт</title>
-<style>
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
-  body { background: #eef3f8; color: #1e293b; display: flex; justify-content: center; align-items: center; padding: 32px 20px; min-height: 100vh; position: relative; overflow-x: hidden; }
-  .site-bg { position: fixed; inset: 0; background-size: cover; background-position: center; opacity: 0.14; filter: blur(6px); z-index: -1; transition: 0.5s ease; }
-  .layout { display: flex; align-items: center; justify-content: center; gap: 28px; width: 100%; max-width: 1220px; flex-wrap: wrap; }
-  .side-column { display: flex; flex-direction: column; gap: 20px; width: 330px; max-width: 100%; }
-  .glass-card { background: rgba(255, 255, 255, 0.72); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.9); border-radius: 26px; padding: 20px; box-shadow: 0 12px 32px rgba(15, 23, 42, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.95); }
-  .card-tag { display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: #0284c7; background: rgba(224, 242, 254, 0.85); padding: 4px 10px; border-radius: 12px; margin-bottom: 10px; }
-  .houses-card { padding: 12px; }
-  .houses-card img { width: 100%; height: auto; border-radius: 18px; display: block; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08); }
-  .welcome-card { text-align: center; padding: 22px 18px; }
-  .welcome-title { font-size: 21px; font-weight: 800; line-height: 1.25; background: linear-gradient(90deg, #0284c7 0%, #0d9488 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 12px; }
-  .welcome-pill { display: inline-block; background: #ffffff; border: 1px solid #e2e8f0; color: #475569; font-size: 13px; font-weight: 600; border-radius: 20px; padding: 7px 18px; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04); }
-  .card-title { font-size: 17px; font-weight: 800; color: #0f172a; margin-bottom: 8px; }
-  .card-text { font-size: 13.5px; line-height: 1.5; color: #334155; }
-  .time-schedule { margin-top: 10px; padding: 10px 12px; background: rgba(241, 245, 249, 0.85); border-radius: 14px; font-size: 12.5px; color: #1e293b; display: flex; flex-direction: column; gap: 4px; border: 1px solid rgba(226, 232, 240, 0.9); }
-  .plan-list { list-style: none; display: flex; flex-direction: column; gap: 9px; }
-  .plan-list li { font-size: 13.5px; line-height: 1.45; color: #334155; padding-left: 15px; position: relative; }
-  .plan-list li::before { content: "•"; position: absolute; left: 0; top: -1px; font-size: 18px; line-height: 1.1; color: #0d9488; font-weight: bold; }
-  .iphone17-body { position: relative; width: 416px; max-width: 100%; padding: 5px; border-radius: 62px; background: linear-gradient(145deg, #8b967e 0%, #5c6652 35%, #3c4236 70%, #8b967e 100%); box-shadow: 0 28px 65px rgba(15, 23, 42, 0.25), 0 0 0 1px rgba(255, 255, 255, 0.45); }
-  .hw-btn { position: absolute; background: linear-gradient(180deg, #76806b, #474f40); border-radius: 2px; }
-  .hw-action { left: -3px; top: 128px; width: 3px; height: 26px; }
-  .hw-vol-up { left: -3px; top: 172px; width: 3px; height: 50px; }
-  .hw-vol-down { left: -3px; top: 234px; width: 3px; height: 50px; }
-  .hw-power { right: -3px; top: 190px; width: 3px; height: 74px; }
-  .iphone17-bezel { background: #080a0f; border-radius: 57px; padding: 7px; }
-  .iphone17-screen { width: 100%; height: 820px; border-radius: 50px; position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; background-color: #0f172a; background-size: cover; background-position: center; transition: 0.5s ease; }
-  .screen-top-shade { position: absolute; top: 0; left: 0; right: 0; height: 110px; background: linear-gradient(180deg, rgba(15, 23, 42, 0.52) 0%, rgba(15, 23, 42, 0) 100%); pointer-events: none; }
-  .ios-status-bar { position: relative; z-index: 5; padding: 14px 22px 8px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
-  .status-clock { font-size: 14px; font-weight: 700; color: #ffffff; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45); justify-self: start; }
-  .dynamic-island { background: #000000; color: #ffffff; font-size: 11.5px; font-weight: 600; padding: 7px 14px; border-radius: 22px; cursor: pointer; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35); transition: transform 0.16s ease; user-select: none; white-space: nowrap; }
-  .dynamic-island:hover { transform: scale(1.04); }
-  .status-date { font-size: 12.5px; font-weight: 700; color: #ffffff; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45); justify-self: end; background: rgba(15, 23, 42, 0.35); padding: 3px 9px; border-radius: 10px; backdrop-filter: blur(6px); }
-  .screen-widgets-area { position: relative; z-index: 3; flex: 1; padding: 20px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 28px; }
-  .wallpaper-hint { background: rgba(15, 23, 42, 0.45); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.22); color: #ffffff; font-size: 12px; padding: 6px 14px; border-radius: 16px; }
-  .ios-home-bar { position: relative; z-index: 5; padding-bottom: 10px; display: flex; justify-content: center; }
-  .ios-home-bar span { width: 134px; height: 5px; background: rgba(255, 255, 255, 0.85); border-radius: 4px; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3); }
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div class="site-bg" id="siteBg"></div>
+
 <div class="layout">
   <div class="side-column">
-    <div class="glass-card houses-card"><img id="cardHouseImg" src="day.png" alt="Окна домов"></div>
+    <div class="glass-card houses-card">
+      <div class="houses-header">
+        <span class="houses-label">Двор и Обои</span>
+        <span class="houses-zoom-hint">Нажми, чтобы раскрыть</span>
+      </div>
+      <div class="slider-box" id="sliderBox" onclick="openLightbox()">
+        <img id="cardHouseImg" src="day.png" alt="Двор и обои">
+        <div class="slider-dots" onclick="event.stopPropagation()">
+          <span class="dot active" id="dot0" onclick="setSlide(0)"></span>
+          <span class="dot" id="dot1" onclick="setSlide(1)"></span>
+        </div>
+      </div>
+    </div>
+
     <div class="glass-card welcome-card">
       <h1 class="welcome-title">Привет, это мой вайбкодинг сайт!</h1>
       <div class="welcome-pill">Добро пожаловать в ОКНА</div>
     </div>
+
+    <div class="glass-card">
+      <span class="card-tag">О проекте</span>
+      <h2 class="card-title">Сайт ОКНА</h2>
+      <p class="card-text">Личный авторский уголок в стиле мобильного рабочего стола. За каждым окном и ярлыком здесь со временем появятся заметки, музыка и мини-приложения.</p>
+    </div>
   </div>
+
   <div class="iphone17-body">
-    <div class="hw-btn hw-action"></div><div class="hw-btn hw-vol-up"></div><div class="hw-btn hw-vol-down"></div><div class="hw-btn hw-power"></div>
+    <div class="hw-btn hw-action"></div>
+    <div class="hw-btn hw-vol-up"></div>
+    <div class="hw-btn hw-vol-down"></div>
+    <div class="hw-btn hw-power"></div>
+
     <div class="iphone17-bezel">
       <div class="iphone17-screen" id="iphoneScreen">
         <div class="screen-top-shade"></div>
         <div class="ios-status-bar">
           <div class="status-clock" id="liveClock">00:00</div>
-          <div class="dynamic-island" id="timeBadge" onclick="toggleSkyManual()" title="Нажми, чтобы переключить день и ночь">Загрузка...</div>
+          <div class="dynamic-island" id="timeBadge" onclick="toggleSkyManual()" title="Нажми, чтобы переключить день и ночь">
+            <span id="skyLabel">Загрузка...</span>
+            <span class="online-pill"><span class="pulse-dot"></span>online</span>
+          </div>
           <div class="status-date" id="liveDate">-- ---</div>
         </div>
-        <div class="screen-widgets-area"><div class="wallpaper-hint">Рабочий стол готов к виджетам</div></div>
+
+        <div class="screen-widgets-area">
+          <div class="screen-dock-hint">
+            <span>ЭКРАН 1 — Виджеты в разработке</span>
+            <span class="mini-dots"><span class="on"></span><span></span><span></span></span>
+          </div>
+        </div>
+
         <div class="ios-home-bar"><span></span></div>
       </div>
     </div>
   </div>
+
   <div class="side-column">
     <div class="glass-card">
       <span class="card-tag">Фишки сайта</span>
       <h2 class="card-title">Интерактивы</h2>
-      <p class="card-text"><strong>№1. Капсула Dynamic Island:</strong> нажми на чёрный островок вверху экрана телефона, чтобы вручную переключить режим «День / Ночь» на обоях, подложке и карточке.</p>
+      <p class="card-text"><strong>№1. Капсула Dynamic Island:</strong> нажми на чёрный островок вверху экрана телефона, чтобы вручную переключить дневной и ночной режим всего сайта.</p>
       <div class="time-schedule">
         <div>☀️ <strong>День:</strong> с 07:00 до 20:00</div>
         <div>🌙 <strong>Ночь:</strong> с 20:00 до 07:00</div>
       </div>
     </div>
+
+    <div class="glass-card">
+      <span class="card-tag">Апдейты</span>
+      <h2 class="card-title">Что нового</h2>
+      <ul class="plan-list">
+        <li>Добавлена ночная тёмная тема для всех карточек вокруг телефона</li>
+        <li>В карточке «Двор и Обои» появился авто-слайдер и раскрытие на весь экран</li>
+        <li>В Dynamic Island загорелся пульсирующий огонёк online</li>
+      </ul>
+    </div>
+
     <div class="glass-card">
       <span class="card-tag">Roadmap</span>
       <h2 class="card-title">Планы</h2>
@@ -90,30 +100,73 @@
     </div>
   </div>
 </div>
+
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <img id="lightboxImg" src="day.png" alt="Просмотр обоев">
+</div>
+
 <script>
   let isDayMode = true;
+  let slideIdx = 0;
+  const slides = ['day.png', 'night.png'];
+
   function applySky() {
     const imgFile = isDayMode ? 'day.png' : 'night.png';
-    document.getElementById('cardHouseImg').src = imgFile;
+    document.body.classList.toggle('night-theme', !isDayMode);
     document.getElementById('iphoneScreen').style.backgroundImage = "url('" + imgFile + "')";
     document.getElementById('siteBg').style.backgroundImage = "url('" + imgFile + "')";
-    document.getElementById('timeBadge').textContent = isDayMode ? '☀️ День в Окнах' : '🌙 Ночь в Окнах';
+    document.getElementById('skyLabel').textContent = isDayMode ? '☀️ День в Окнах' : '🌙 Ночь в Окнах';
+    setSlide(isDayMode ? 0 : 1);
   }
+
   function initSky() {
     const hour = new Date().getHours();
     isDayMode = (hour >= 7 && hour < 20);
     applySky();
   }
+
   function toggleSkyManual() {
     isDayMode = !isDayMode;
     applySky();
   }
+
+  function setSlide(idx) {
+    slideIdx = idx;
+    const img = document.getElementById('cardHouseImg');
+    img.style.opacity = '0.35';
+    setTimeout(function() {
+      img.src = slides[slideIdx];
+      img.style.opacity = '1';
+    }, 150);
+    document.getElementById('dot0').classList.toggle('active', slideIdx === 0);
+    document.getElementById('dot1').classList.toggle('active', slideIdx === 1);
+  }
+
+  let autoSlide = setInterval(function() {
+    setSlide(slideIdx === 0 ? 1 : 0);
+  }, 5000);
+
+  const sliderBox = document.getElementById('sliderBox');
+  sliderBox.addEventListener('mouseenter', function() { clearInterval(autoSlide); });
+  sliderBox.addEventListener('mouseleave', function() {
+    autoSlide = setInterval(function() { setSlide(slideIdx === 0 ? 1 : 0); }, 5000);
+  });
+
+  function openLightbox() {
+    document.getElementById('lightboxImg').src = slides[slideIdx];
+    document.getElementById('lightbox').classList.add('open');
+  }
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('open');
+  }
+
   function updateClockAndDate() {
     const now = new Date();
     document.getElementById('liveClock').textContent = now.getHours().toString().padStart(2, '0') + ':' + now.getMinutes().toString().padStart(2, '0');
     const days = ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'];
     document.getElementById('liveDate').textContent = now.getDate() + ' ' + days[now.getDay()];
   }
+
   initSky();
   updateClockAndDate();
   setInterval(updateClockAndDate, 1000);
