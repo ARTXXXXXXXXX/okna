@@ -3,75 +3,181 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ОКНА — виртуальный смартфон</title>
+<title>ОКНА — личный сайт</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+  
   body {
-    background-color: #e9eff5;
+    background: radial-gradient(circle at 20% 20%, #e0f2fe 0%, #e2e8f0 50%, #cbd5e1 100%);
     color: #1e293b;
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 24px 16px;
+    padding: 30px 20px;
     min-height: 100vh;
   }
 
-  /* Внешний корпус смартфона */
-  .phone-frame {
+  /* Общая сетка: левый блок — Айфон — правый блок */
+  .stage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
     width: 100%;
-    max-width: 390px;
-    min-height: 760px;
-    background: #ffffff;
+    max-width: 1180px;
+    flex-wrap: wrap;
+  }
+
+  /* Боковые полупрозрачные стеклянные карточки в стиле iOS */
+  .glass-panel {
+    width: 290px;
+    background: rgba(255, 255, 255, 0.58);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    border-radius: 26px;
+    padding: 24px;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  }
+  .glass-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #0284c7;
+    background: rgba(224, 242, 254, 0.8);
+    padding: 4px 10px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+  }
+  .glass-panel h2 {
+    font-size: 18px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 10px;
+  }
+  .glass-panel p {
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: #334155;
+  }
+  .update-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 6px;
+  }
+  .update-list li {
+    font-size: 13px;
+    line-height: 1.45;
+    color: #334155;
+    padding-left: 14px;
+    position: relative;
+  }
+  .update-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 6px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #0d9488;
+  }
+
+  /* Внешний титановый корпус iPhone (увеличенный) */
+  .iphone-outer {
+    position: relative;
+    width: 440px;
+    max-width: 100%;
+    padding: 13px;
+    border-radius: 58px;
+    background: linear-gradient(145deg, #64748b 0%, #334155 40%, #1e293b 70%, #475569 100%);
+    box-shadow:
+      0 28px 65px rgba(15, 23, 42, 0.28),
+      0 0 0 1.5px #94a3b8,
+      inset 0 0 4px rgba(255, 255, 255, 0.5);
+  }
+
+  /* Физические кнопки на боковых гранях */
+  .btn-side {
+    position: absolute;
+    background: linear-gradient(180deg, #475569, #1e293b);
+    border-radius: 3px;
+  }
+  .btn-mute { left: -4px; top: 115px; width: 4px; height: 28px; }
+  .btn-vol-up { left: -4px; top: 162px; width: 4px; height: 52px; }
+  .btn-vol-down { left: -4px; top: 226px; width: 4px; height: 52px; }
+  .btn-power { right: -4px; top: 180px; width: 4px; height: 76px; }
+
+  /* Внутренняя чёрная рамка дисплея */
+  .iphone-bezel {
+    background: #090d16;
     border-radius: 46px;
-    border: 10px solid #1e293b;
-    box-shadow: 0 20px 50px rgba(15, 23, 42, 0.18), 0 0 0 2px #cbd5e1;
+    padding: 8px;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  }
+
+  /* Сам экран смартфона */
+  .iphone-screen {
+    width: 100%;
+    min-height: 820px;
+    background: #ffffff;
+    border-radius: 39px;
     display: flex;
     flex-direction: column;
     overflow: hidden;
     position: relative;
   }
 
-  /* Верхняя панель смартфона с Dynamic Island по центру */
+  /* Верхняя панель с реалистичным Dynamic Island */
   .status-bar {
-    padding: 12px 22px 10px;
+    padding: 12px 24px 10px;
     display: flex;
     justify-content: center;
     align-items: center;
     background: #ffffff;
-    position: relative;
-    z-index: 10;
   }
-
-  /* Dynamic Island по центру */
   .dynamic-island {
-    background: #0f172a;
+    background: #000000;
     color: #ffffff;
-    font-size: 12px;
+    font-size: 12.5px;
     font-weight: 600;
-    padding: 7px 18px;
-    border-radius: 22px;
+    padding: 8px 14px 8px 18px;
+    border-radius: 24px;
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 10px;
     cursor: pointer;
-    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.2);
-    transition: transform 0.15s ease, padding 0.15s ease;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.15);
+    transition: transform 0.18s ease;
     user-select: none;
   }
   .dynamic-island:hover {
-    transform: scale(1.04);
+    transform: scale(1.03);
+  }
+  /* Глазок фронтальной камеры внутри Dynamic Island */
+  .camera-lens {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #38bdf8 0%, #1e3a8a 45%, #020617 80%);
+    border: 1.5px solid #1e293b;
+    box-shadow: inset 0 0 2px rgba(255, 255, 255, 0.4);
   }
 
-  /* Картинка домов внутри экрана */
+  /* Картинка домов */
   .banner-wrap {
     padding: 6px 16px 0 16px;
     background: #ffffff;
   }
   .banner {
     width: 100%;
-    border-radius: 18px;
+    border-radius: 20px;
     overflow: hidden;
-    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.09);
     background: #0f172a;
   }
   .banner img {
@@ -82,12 +188,12 @@
 
   /* Приветствие */
   .welcome-hero {
-    padding: 20px 18px 16px;
+    padding: 24px 20px 18px;
     text-align: center;
     background: #ffffff;
   }
   .welcome-title {
-    font-size: 21px;
+    font-size: 24px;
     font-weight: 800;
     line-height: 1.25;
     letter-spacing: -0.4px;
@@ -96,10 +202,10 @@
     -webkit-text-fill-color: transparent;
   }
 
-  /* Рабочий стол смартфона (место под будущие иконки) */
+  /* Рабочий стол внутри экрана */
   .home-screen {
     flex: 1;
-    padding: 16px 20px;
+    padding: 18px 22px;
     background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
     display: flex;
     flex-direction: column;
@@ -110,61 +216,92 @@
     background: #ffffff;
     border: 1px solid #e2e8f0;
     color: #475569;
-    font-size: 13px;
+    font-size: 13.5px;
     font-weight: 500;
     text-align: center;
     border-radius: 20px;
-    padding: 8px 18px;
-    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    padding: 9px 20px;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
   }
 
-  /* Нижняя полоска-индикатор как на айфоне */
+  /* Нижняя полоска-индикатор */
   .home-indicator-wrap {
-    padding: 10px 0 12px;
+    padding: 10px 0 14px;
     background: #f1f5f9;
     display: flex;
     justify-content: center;
   }
   .home-indicator {
-    width: 120px;
-    height: 4px;
-    background: #94a3b8;
+    width: 134px;
+    height: 5px;
+    background: #64748b;
     border-radius: 4px;
-    opacity: 0.6;
+    opacity: 0.55;
   }
 </style>
 </head>
 <body>
 
-<div class="phone-frame">
-  <!-- Верхний островок Dynamic Island по центру -->
-  <div class="status-bar">
-    <div class="dynamic-island" id="timeBadge" onclick="toggleSkyManual()" title="Нажми, чтобы сменить день и ночь">
-      Загрузка...
+<div class="stage">
+  <!-- Левый стеклянный блок: О сайте -->
+  <aside class="glass-panel">
+    <span class="glass-tag">О проекте</span>
+    <h2>Сайт «ОКНА»</h2>
+    <p>Личный авторский уголок в стиле мобильного рабочего стола. За каждым окном и ярлыком здесь со временем появятся заметки, музыка и мини-приложения.</p>
+  </aside>
+
+  <!-- Центральный реалистичный iPhone -->
+  <div class="iphone-outer">
+    <div class="btn-side btn-mute"></div>
+    <div class="btn-side btn-vol-up"></div>
+    <div class="btn-side btn-vol-down"></div>
+    <div class="btn-side btn-power"></div>
+
+    <div class="iphone-bezel">
+      <div class="iphone-screen">
+        <!-- Dynamic Island с камерой -->
+        <div class="status-bar">
+          <div class="dynamic-island" id="timeBadge" onclick="toggleSkyManual()" title="Нажми, чтобы сменить день и ночь">
+            <span id="timeText">Загрузка...</span>
+            <span class="camera-lens"></span>
+          </div>
+        </div>
+
+        <!-- Зимние дома -->
+        <div class="banner-wrap">
+          <div class="banner">
+            <img id="skyBanner" src="day.png" alt="Окна домов">
+          </div>
+        </div>
+
+        <!-- Заголовок -->
+        <div class="welcome-hero">
+          <h1 class="welcome-title">Привет, это мой вайбкодинг сайт!</h1>
+        </div>
+
+        <!-- Рабочий стол -->
+        <div class="home-screen">
+          <div class="welcome-pill">Добро пожаловать в ОКНА</div>
+        </div>
+
+        <!-- Полоска Home -->
+        <div class="home-indicator-wrap">
+          <div class="home-indicator"></div>
+        </div>
+      </div>
     </div>
   </div>
 
-  <!-- Картинка зимних домов -->
-  <div class="banner-wrap">
-    <div class="banner">
-      <img id="skyBanner" src="day.png" alt="Окна домов">
-    </div>
-  </div>
-
-  <!-- Заголовок -->
-  <div class="welcome-hero">
-    <h1 class="welcome-title">Привет, это мой вайбкодинг сайт!</h1>
-  </div>
-
-  <!-- Рабочий стол (сюда потом поставим иконки) -->
-  <div class="home-screen">
-    <div class="welcome-pill">Добро пожаловать в ОКНА</div>
-  </div>
-
-  <!-- Нижняя полоска экрана -->
-  <div class="home-indicator-wrap">
-    <div class="home-indicator"></div>
-  </div>
+  <!-- Правый стеклянный блок: Новости и апдейты -->
+  <aside class="glass-panel">
+    <span class="glass-tag">Апдейты</span>
+    <h2>Что нового</h2>
+    <ul class="update-list">
+      <li><strong>Версия 0.2:</strong> Добавлен крупный корпус смартфона и реалистичный Dynamic Island.</li>
+      <li><strong>Смена суток:</strong> Нажми на островок сверху, чтобы переключить день и ночь вручную.</li>
+      <li><strong>В планах:</strong> Виджеты, ярлыки и музыкальный плеер.</li>
+    </ul>
+  </aside>
 </div>
 
 <script>
@@ -172,25 +309,23 @@
 
   function applySky() {
     const banner = document.getElementById('skyBanner');
-    const badge = document.getElementById('timeBadge');
+    const timeText = document.getElementById('timeText');
 
     if (isDayMode) {
       banner.src = 'day.png';
-      badge.textContent = '☀️ День в Окнах';
+      timeText.textContent = '☀️ День в Окнах';
     } else {
       banner.src = 'night.png';
-      badge.textContent = '🌙 Ночь в Окнах';
+      timeText.textContent = '🌙 Ночь в Окнах';
     }
   }
 
-  // Автоматически определяем день или ночь при входе
   function initSky() {
     const hour = new Date().getHours();
     isDayMode = (hour >= 7 && hour < 20);
     applySky();
   }
 
-  // Переключение по клику на Dynamic Island
   function toggleSkyManual() {
     isDayMode = !isDayMode;
     applySky();
