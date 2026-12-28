@@ -3,66 +3,178 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ОКНА — мой вайбкодинг сайт</title>
+<title>ОКНА — виртуальный смартфон</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
-  body { background-color: #f4f7f9; color: #1e293b; display: flex; justify-content: center; align-items: center; padding: 24px 16px; min-height: 100vh; }
-  .container { width: 100%; max-width: 780px; background: #ffffff; border-radius: 18px; box-shadow: 0 4px 24px rgba(15, 23, 42, 0.06); display: flex; flex-direction: column; overflow: hidden; border: 1px solid #e2e8f0; }
-
-  /* Парящая полная картинка с закруглёнными углами */
-  .banner-wrap { padding: 16px 16px 0 16px; background: #ffffff; }
-  .banner { position: relative; width: 100%; border-radius: 14px; overflow: hidden; box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08); background: #0f172a; }
-  .banner img { width: 100%; height: auto; display: block; }
-  .time-badge {
-    position: absolute; top: 12px; right: 12px;
-    background: rgba(15, 23, 42, 0.72); color: #ffffff;
-    font-size: 12px; padding: 5px 12px; border-radius: 20px; backdrop-filter: blur(4px);
+  body {
+    background-color: #e9eff5;
+    color: #1e293b;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 24px 16px;
+    min-height: 100vh;
   }
 
-  /* Главный заголовок */
-  .welcome-hero { padding: 26px 24px 22px; text-align: center; background: #ffffff; border-bottom: 1px solid #e2e8f0; }
+  /* Внешний корпус смартфона */
+  .phone-frame {
+    width: 100%;
+    max-width: 390px;
+    min-height: 760px;
+    background: #ffffff;
+    border-radius: 46px;
+    border: 10px solid #1e293b;
+    box-shadow: 0 20px 50px rgba(15, 23, 42, 0.18), 0 0 0 2px #cbd5e1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* Верхняя панель смартфона с Dynamic Island по центру */
+  .status-bar {
+    padding: 12px 22px 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #ffffff;
+    position: relative;
+    z-index: 10;
+  }
+
+  /* Dynamic Island по центру */
+  .dynamic-island {
+    background: #0f172a;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 7px 18px;
+    border-radius: 22px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.2);
+    transition: transform 0.15s ease, padding 0.15s ease;
+    user-select: none;
+  }
+  .dynamic-island:hover {
+    transform: scale(1.04);
+  }
+
+  /* Картинка домов внутри экрана */
+  .banner-wrap {
+    padding: 6px 16px 0 16px;
+    background: #ffffff;
+  }
+  .banner {
+    width: 100%;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+    background: #0f172a;
+  }
+  .banner img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* Приветствие */
+  .welcome-hero {
+    padding: 20px 18px 16px;
+    text-align: center;
+    background: #ffffff;
+  }
   .welcome-title {
-    font-size: 28px; font-weight: 800; letter-spacing: -0.5px;
+    font-size: 21px;
+    font-weight: 800;
+    line-height: 1.25;
+    letter-spacing: -0.4px;
     background: linear-gradient(90deg, #0284c7 0%, #0d9488 100%);
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
   }
 
-  /* Чистая рабочая область */
-  .workspace { padding: 36px 24px; background: #fafbfc; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 180px; }
+  /* Рабочий стол смартфона (место под будущие иконки) */
+  .home-screen {
+    flex: 1;
+    padding: 16px 20px;
+    background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+  }
   .welcome-pill {
-    background: #ffffff; border: 1px solid #e2e8f0; color: #475569;
-    font-size: 14px; font-weight: 500; text-align: center;
-    border-radius: 20px; padding: 10px 22px;
-    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    color: #475569;
+    font-size: 13px;
+    font-weight: 500;
+    text-align: center;
+    border-radius: 20px;
+    padding: 8px 18px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  }
+
+  /* Нижняя полоска-индикатор как на айфоне */
+  .home-indicator-wrap {
+    padding: 10px 0 12px;
+    background: #f1f5f9;
+    display: flex;
+    justify-content: center;
+  }
+  .home-indicator {
+    width: 120px;
+    height: 4px;
+    background: #94a3b8;
+    border-radius: 4px;
+    opacity: 0.6;
   }
 </style>
 </head>
 <body>
 
-<div class="container">
-  <div class="banner-wrap">
-    <div class="banner" id="bannerBox">
-      <img id="skyBanner" src="day.png" alt="Окна домов">
-      <div class="time-badge" id="timeBadge">Загрузка...</div>
+<div class="phone-frame">
+  <!-- Верхний островок Dynamic Island по центру -->
+  <div class="status-bar">
+    <div class="dynamic-island" id="timeBadge" onclick="toggleSkyManual()" title="Нажми, чтобы сменить день и ночь">
+      Загрузка...
     </div>
   </div>
 
+  <!-- Картинка зимних домов -->
+  <div class="banner-wrap">
+    <div class="banner">
+      <img id="skyBanner" src="day.png" alt="Окна домов">
+    </div>
+  </div>
+
+  <!-- Заголовок -->
   <div class="welcome-hero">
     <h1 class="welcome-title">Привет, это мой вайбкодинг сайт!</h1>
   </div>
 
-  <div class="workspace">
+  <!-- Рабочий стол (сюда потом поставим иконки) -->
+  <div class="home-screen">
     <div class="welcome-pill">Добро пожаловать в ОКНА</div>
+  </div>
+
+  <!-- Нижняя полоска экрана -->
+  <div class="home-indicator-wrap">
+    <div class="home-indicator"></div>
   </div>
 </div>
 
 <script>
-  function updateSky() {
-    const hour = new Date().getHours();
+  let isDayMode = true;
+
+  function applySky() {
     const banner = document.getElementById('skyBanner');
     const badge = document.getElementById('timeBadge');
 
-    if (hour >= 7 && hour < 20) {
+    if (isDayMode) {
       banner.src = 'day.png';
       badge.textContent = '☀️ День в Окнах';
     } else {
@@ -71,7 +183,20 @@
     }
   }
 
-  updateSky();
+  // Автоматически определяем день или ночь при входе
+  function initSky() {
+    const hour = new Date().getHours();
+    isDayMode = (hour >= 7 && hour < 20);
+    applySky();
+  }
+
+  // Переключение по клику на Dynamic Island
+  function toggleSkyManual() {
+    isDayMode = !isDayMode;
+    applySky();
+  }
+
+  initSky();
 </script>
 
 </body>
