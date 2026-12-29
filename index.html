@@ -13,81 +13,86 @@
 <div class="layout">
   <!-- ЛЕВАЯ КОЛОНКА -->
   <div class="side-column">
-    <div class="glass-card hero-houses-card">
-      <div class="houses-header">
-        <span class="houses-label">🖼️ Обои</span>
-        <span class="houses-zoom-hint">Нажми, чтобы раскрыть</span>
-      </div>
-      <div class="slider-box" id="sliderBox" onclick="openLightbox()">
-        <img id="cardHouseImg" src="day.png" alt="Обои">
-        <div class="slider-dots" onclick="event.stopPropagation()">
-          <span class="dot active" id="dot0" onclick="setSlide(0)"></span>
-          <span class="dot" id="dot1" onclick="setSlide(1)"></span>
-        </div>
-      </div>
+    <div class="glass-card welcome-card">
       <h1 class="welcome-title">Привет, это мой вайбкодинг сайт!</h1>
       <div class="welcome-pill">Добро пожаловать в ОКНА</div>
     </div>
 
     <div class="glass-card">
+      <span class="card-tag">О проекте</span>
       <div class="card-head">
         <div class="card-icon">🪟</div>
         <h2 class="card-title">Сайт ОКНА</h2>
       </div>
       <p class="card-text">Личный авторский уголок в стиле мобильного рабочего стола. За каждым окном и ярлыком здесь со временем появятся заметки, музыка и мини-приложения.</p>
+      <div class="slider-box" id="sliderBox" onclick="openLightbox()" title="Нажми, чтобы открыть на весь экран">
+        <img id="cardHouseImg" src="day.png" alt="Вид из окна">
+        <div class="slider-dots" onclick="event.stopPropagation()">
+          <span class="dot active" id="dot0" onclick="setSlide(0)"></span>
+          <span class="dot" id="dot1" onclick="setSlide(1)"></span>
+        </div>
+      </div>
     </div>
 
     <div class="glass-card">
+      <span class="card-tag">Рабочий стол</span>
       <div class="card-head">
         <div class="card-icon">📱</div>
-        <h2 class="card-title">Рабочий стол (Экран 1)</h2>
+        <h2 class="card-title">Экран 1</h2>
       </div>
       <ul class="plan-list">
-        <li>Добавлен индикатор страниц экрана в виде белых точек</li>
-        <li>Установлены живые обои с автосменой по времени суток</li>
-        <li>Готовится место под первые виджеты и ярлыки</li>
+        <li>Добавлен пустой стеклянный Док внизу экрана под будущие ярлыки</li>
+        <li>Добавлены анимированные точки переключения страниц</li>
+        <li>Установлены живые фоновые картинки по времени суток</li>
       </ul>
     </div>
   </div>
 
-  <!-- ЦЕНТР: РЕАЛИСТИЧНЫЙ IPHONE 17 -->
-  <div class="iphone17-body">
-    <div class="antenna-line ant-tl"></div>
-    <div class="antenna-line ant-tr"></div>
-    <div class="antenna-line ant-bl"></div>
-    <div class="antenna-line ant-br"></div>
-    <div class="hw-btn hw-action"></div>
-    <div class="hw-btn hw-vol-up"></div>
-    <div class="hw-btn hw-vol-down"></div>
-    <div class="hw-btn hw-power"></div>
+  <!-- ЦЕНТР: РЕАЛИСТИЧНЫЙ IPHONE 17 НА СТОЛЕ -->
+  <div class="iphone-stage">
+    <div class="desk-shadow"></div>
+    <div class="iphone17-body">
+      <div class="earpiece-slit"></div>
+      <div class="antenna-line ant-tl"></div>
+      <div class="antenna-line ant-tr"></div>
+      <div class="antenna-line ant-bl"></div>
+      <div class="antenna-line ant-br"></div>
+      <div class="hw-btn hw-action"></div>
+      <div class="hw-btn hw-vol-up"></div>
+      <div class="hw-btn hw-vol-down"></div>
+      <div class="hw-btn hw-power"></div>
 
-    <div class="iphone17-bezel">
-      <div class="iphone17-screen" id="iphoneScreen">
-        <div class="screen-glare"></div>
-        <div class="screen-top-shade"></div>
-        <div class="ios-status-bar">
-          <div class="status-clock" id="liveClock">00:00</div>
-          <div class="dynamic-island" id="timeBadge" onclick="toggleSkyManual()" title="Нажми, чтобы переключить день и ночь">
-            <div class="island-compact">
-              <span id="skyEmoji" class="emoji-anim emoji-sleep">💤</span>
-              <span class="typing-dots"><span></span><span></span><span></span></span>
+      <div class="iphone17-bezel">
+        <div class="iphone17-screen" id="iphoneScreen">
+          <div class="screen-glare"></div>
+          <div class="screen-top-shade"></div>
+
+          <div class="ios-status-bar">
+            <div class="status-clock" id="liveClock">00:00</div>
+            <div class="dynamic-island" id="timeBadge" onclick="toggleSkyManual()" title="Нажми, чтобы переключить день и ночь">
+              <div class="island-compact">
+                <span class="neon-beacon"><span></span></span>
+                <span id="skyEmoji" class="emoji-anim emoji-sleep">💤</span>
+                <span class="typing-dots"><span></span><span></span><span></span></span>
+              </div>
+              <div class="island-expanded">
+                <span class="online-pill"><span class="neon-beacon"><span></span></span>online</span>
+                <span id="skyLabel">Ночь в Окнах</span>
+                <span class="island-countdown" id="islandTimer">00:00:00</span>
+              </div>
             </div>
-            <div class="island-expanded">
-              <span class="online-pill"><span class="pulse-ring"><span></span></span>online</span>
-              <span id="skyLabel">Ночь в Окнах</span>
-              <span class="island-schedule" id="islandTimer">до 07:00</span>
+            <div class="status-date" id="liveDate">-- ---</div>
+          </div>
+
+          <div class="screen-widgets-area">
+            <div class="page-dots-bar" title="Страницы рабочего стола">
+              <span></span><span></span><span></span>
             </div>
+            <div class="ios-dock" title="Панель для будущих ярлыков"></div>
           </div>
-          <div class="status-date" id="liveDate">-- ---</div>
-        </div>
 
-        <div class="screen-widgets-area">
-          <div class="page-dots-bar" title="Экраны рабочего стола">
-            <span class="on"></span><span></span><span></span>
-          </div>
+          <div class="ios-home-bar"><span></span></div>
         </div>
-
-        <div class="ios-home-bar"><span></span></div>
       </div>
     </div>
   </div>
@@ -95,21 +100,18 @@
   <!-- ПРАВАЯ КОЛОНКА -->
   <div class="side-column">
     <div class="glass-card">
+      <span class="card-tag">Фишки сайта</span>
       <div class="card-head">
-        <div class="card-icon">💊</div>
-        <h2 class="card-title">Dynamic Island • Интерактив</h2>
+        <div class="card-icon">✨</div>
+        <h2 class="card-title">Интерактивы</h2>
       </div>
-      <div class="mini-island-preview">
-        <div class="mini-capsule">
-          <span class="online-pill"><span class="pulse-ring"><span></span></span>online</span>
-          <span>💤 / 👀</span>
-          <span class="typing-dots"><span></span><span></span><span></span></span>
-        </div>
+      <div class="mini-demos">
+        <div class="demo-pill"><span class="demo-dot-glow"></span> №1 Капсула</div>
+        <div class="demo-pill"><span class="demo-zoom-icon">🖼️</span> №2 Просмотр</div>
       </div>
       <ul class="plan-list">
-        <li>В покое показывает анимированный эмодзи суток и волновое троеточие</li>
-        <li>При наведении широко раскрывается со статусом online и таймером</li>
-        <li>По клику вручную переключает день и ночь на всём сайте</li>
+        <li><strong>№1. Dynamic Island:</strong> наведение раскрывает статус online и таймер отсчёта; клик меняет день и ночь.</li>
+        <li><strong>№2. Слайдер в «О проекте»:</strong> авто-смена каждые 5 сек, клик раскрывает на весь экран и переключает сутки.</li>
       </ul>
       <div class="time-schedule">
         <span>☀️ День: <strong>07:00 – 20:00</strong></span>
@@ -118,24 +120,26 @@
     </div>
 
     <div class="glass-card">
+      <span class="card-tag">Updates</span>
       <div class="card-head">
-        <div class="card-icon">🎨</div>
-        <h2 class="card-title">Оформление и Обои</h2>
+        <div class="card-icon">🚀</div>
+        <h2 class="card-title">Что нового</h2>
       </div>
       <ul class="plan-list">
-        <li>Добавлена ночная тёмная тема для всех стеклянных карточек</li>
-        <li>В карточке «Обои» работает плавный авто-слайдер и анимация раскрытия</li>
-        <li>Убран лишний текст для более чистого вида</li>
+        <li>В Dynamic Island добавлен неоновый маячок online в покое и живой таймер при раскрытии</li>
+        <li>Появился пустой стеклянный Док, тень корпуса и дата с месяцем</li>
+        <li>В просмотре на весь экран добавлена анимация и смена дня/ночи по клику</li>
       </ul>
     </div>
 
     <div class="glass-card">
+      <span class="card-tag">Roadmap</span>
       <div class="card-head">
         <div class="card-icon">🗺️</div>
-        <h2 class="card-title">Планы развития</h2>
+        <h2 class="card-title">Планы</h2>
       </div>
       <ul class="plan-list">
-        <li>Добавить первые интерактивные виджеты и ярлыки на экран телефона</li>
+        <li>Добавить первые виджеты и ярлыки на экран iPhone 17 и в стеклянный Док</li>
         <li>Оформить карточки с личными заметками об авторе</li>
         <li>Встроить мини-плеер для фоновой эмбиент-музыки</li>
         <li>Собрать отдельный модуль общения в духе старой ICQ</li>
@@ -144,10 +148,15 @@
   </div>
 </div>
 
+<!-- Модальный просмотр с переключением дня и ночи по клику -->
 <div class="lightbox" id="lightbox" onclick="closeLightbox()">
-  <img id="lightboxImg" src="day.png" alt="Просмотр обоев">
+  <div class="lightbox-inner" onclick="toggleLightboxSlide(event)">
+    <img id="lightboxImg" src="day.png" alt="Полный вид">
+  </div>
+  <div class="lightbox-hint">Нажми на картинку, чтобы переключить день и ночь • Нажми вокруг, чтобы закрыть</div>
 </div>
 
 <script src="script.js"></script>
 </body>
 </html>
+
