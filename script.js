@@ -7,8 +7,13 @@ function applySky() {
   document.body.classList.toggle('night-theme', !isDayMode);
   document.getElementById('iphoneScreen').style.backgroundImage = "url('" + imgFile + "')";
   document.getElementById('siteBg').style.backgroundImage = "url('" + imgFile + "')";
-  document.getElementById('skyIcon').textContent = isDayMode ? '☀️' : '🌙';
+
+  const emojiEl = document.getElementById('skyEmoji');
+  emojiEl.textContent = isDayMode ? '👀' : '💤';
+  emojiEl.className = 'emoji-anim ' + (isDayMode ? 'emoji-look' : 'emoji-sleep');
+
   document.getElementById('skyLabel').textContent = isDayMode ? 'День в Окнах' : 'Ночь в Окнах';
+  document.getElementById('islandTimer').textContent = isDayMode ? 'до 20:00' : 'до 07:00';
   setSlide(isDayMode ? 0 : 1);
 }
 
