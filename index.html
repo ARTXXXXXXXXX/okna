@@ -4,14 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ОКНА — личный сайт</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="iphone.css">
 </head>
 <body>
 <div class="site-bg" id="siteBg"></div>
 
 <div class="layout">
   <div class="side-column">
-    <div class="glass-card houses-card">
+    <div class="glass-card hero-houses-card">
       <div class="houses-header">
         <span class="houses-label">Двор и Обои</span>
         <span class="houses-zoom-hint">Нажми, чтобы раскрыть</span>
@@ -23,9 +24,6 @@
           <span class="dot" id="dot1" onclick="setSlide(1)"></span>
         </div>
       </div>
-    </div>
-
-    <div class="glass-card welcome-card">
       <h1 class="welcome-title">Привет, это мой вайбкодинг сайт!</h1>
       <div class="welcome-pill">Добро пожаловать в ОКНА</div>
     </div>
@@ -34,6 +32,12 @@
       <span class="card-tag">О проекте</span>
       <h2 class="card-title">Сайт ОКНА</h2>
       <p class="card-text">Личный авторский уголок в стиле мобильного рабочего стола. За каждым окном и ярлыком здесь со временем появятся заметки, музыка и мини-приложения.</p>
+    </div>
+
+    <div class="glass-card">
+      <span class="card-tag">Рабочий стол</span>
+      <h2 class="card-title">Экран 1</h2>
+      <p class="card-text">Главный экран виртуального iPhone 17. Виджеты и ярлыки сейчас в разработке — скоро здесь появятся первые интерактивные иконки.</p>
     </div>
   </div>
 
@@ -49,16 +53,22 @@
         <div class="ios-status-bar">
           <div class="status-clock" id="liveClock">00:00</div>
           <div class="dynamic-island" id="timeBadge" onclick="toggleSkyManual()" title="Нажми, чтобы переключить день и ночь">
-            <span id="skyLabel">Загрузка...</span>
-            <span class="online-pill"><span class="pulse-dot"></span>online</span>
+            <div class="island-compact">
+              <span id="skyIcon">🌙</span>
+              <span class="typing-dots"><span></span><span></span><span></span></span>
+            </div>
+            <div class="island-expanded">
+              <span class="online-pill"><span class="pulse-ring"><span></span></span>online</span>
+              <span id="skyLabel">Ночь в Окнах</span>
+              <span class="island-extra">v0.5</span>
+            </div>
           </div>
           <div class="status-date" id="liveDate">-- ---</div>
         </div>
 
         <div class="screen-widgets-area">
-          <div class="screen-dock-hint">
-            <span>ЭКРАН 1 — Виджеты в разработке</span>
-            <span class="mini-dots"><span class="on"></span><span></span><span></span></span>
+          <div class="page-dots-bar" title="Экраны рабочего стола">
+            <span class="on"></span><span></span><span></span>
           </div>
         </div>
 
@@ -71,7 +81,7 @@
     <div class="glass-card">
       <span class="card-tag">Фишки сайта</span>
       <h2 class="card-title">Интерактивы</h2>
-      <p class="card-text"><strong>№1. Капсула Dynamic Island:</strong> нажми на чёрный островок вверху экрана телефона, чтобы вручную переключить дневной и ночной режим всего сайта.</p>
+      <p class="card-text"><strong>№1. Капсула Dynamic Island:</strong> наведи курсор на островок, чтобы увидеть статус online, или нажми на него для смены дня и ночи.</p>
       <div class="time-schedule">
         <div>☀️ <strong>День:</strong> с 07:00 до 20:00</div>
         <div>🌙 <strong>Ночь:</strong> с 20:00 до 07:00</div>
@@ -82,9 +92,9 @@
       <span class="card-tag">Апдейты</span>
       <h2 class="card-title">Что нового</h2>
       <ul class="plan-list">
+        <li>Капсула Dynamic Island стала компактной и плавно раскрывается при наведении</li>
+        <li>Обои двора объединены с карточкой приветствия</li>
         <li>Добавлена ночная тёмная тема для всех карточек вокруг телефона</li>
-        <li>В карточке «Двор и Обои» появился авто-слайдер и раскрытие на весь экран</li>
-        <li>В Dynamic Island загорелся пульсирующий огонёк online</li>
       </ul>
     </div>
 
@@ -105,71 +115,6 @@
   <img id="lightboxImg" src="day.png" alt="Просмотр обоев">
 </div>
 
-<script>
-  let isDayMode = true;
-  let slideIdx = 0;
-  const slides = ['day.png', 'night.png'];
-
-  function applySky() {
-    const imgFile = isDayMode ? 'day.png' : 'night.png';
-    document.body.classList.toggle('night-theme', !isDayMode);
-    document.getElementById('iphoneScreen').style.backgroundImage = "url('" + imgFile + "')";
-    document.getElementById('siteBg').style.backgroundImage = "url('" + imgFile + "')";
-    document.getElementById('skyLabel').textContent = isDayMode ? '☀️ День в Окнах' : '🌙 Ночь в Окнах';
-    setSlide(isDayMode ? 0 : 1);
-  }
-
-  function initSky() {
-    const hour = new Date().getHours();
-    isDayMode = (hour >= 7 && hour < 20);
-    applySky();
-  }
-
-  function toggleSkyManual() {
-    isDayMode = !isDayMode;
-    applySky();
-  }
-
-  function setSlide(idx) {
-    slideIdx = idx;
-    const img = document.getElementById('cardHouseImg');
-    img.style.opacity = '0.35';
-    setTimeout(function() {
-      img.src = slides[slideIdx];
-      img.style.opacity = '1';
-    }, 150);
-    document.getElementById('dot0').classList.toggle('active', slideIdx === 0);
-    document.getElementById('dot1').classList.toggle('active', slideIdx === 1);
-  }
-
-  let autoSlide = setInterval(function() {
-    setSlide(slideIdx === 0 ? 1 : 0);
-  }, 5000);
-
-  const sliderBox = document.getElementById('sliderBox');
-  sliderBox.addEventListener('mouseenter', function() { clearInterval(autoSlide); });
-  sliderBox.addEventListener('mouseleave', function() {
-    autoSlide = setInterval(function() { setSlide(slideIdx === 0 ? 1 : 0); }, 5000);
-  });
-
-  function openLightbox() {
-    document.getElementById('lightboxImg').src = slides[slideIdx];
-    document.getElementById('lightbox').classList.add('open');
-  }
-  function closeLightbox() {
-    document.getElementById('lightbox').classList.remove('open');
-  }
-
-  function updateClockAndDate() {
-    const now = new Date();
-    document.getElementById('liveClock').textContent = now.getHours().toString().padStart(2, '0') + ':' + now.getMinutes().toString().padStart(2, '0');
-    const days = ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'];
-    document.getElementById('liveDate').textContent = now.getDate() + ' ' + days[now.getDay()];
-  }
-
-  initSky();
-  updateClockAndDate();
-  setInterval(updateClockAndDate, 1000);
-</script>
+<script src="script.js"></script>
 </body>
 </html>
