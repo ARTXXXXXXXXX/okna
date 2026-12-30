@@ -195,3 +195,261 @@ function updateTextClocks() {
 }
 
 initSky(); updateTextClocks(); setInterval(updateTextClocks, 1000); requestAnimationFrame(smoothClockLoop);
+/* МОДУЛЬ 1 (Логика): Обновление карточек ИИнтерактивы, Updates и Roadmap */
+function buildRightCards() {
+  const col = document.getElementById('rightColumn');
+  if (!col) return;
+  col.innerHTML =
+    '<div class="glass-card tint-violet" id="cardFeatures">' +
+    '<div class="split-header"><span class="sh-left">Фишки сайта</span><span class="sh-center">✨</span><span class="sh-right">ИИнтерактивы</span></div>' +
+    '<div class="mini-subcards">' +
+    '<div class="sub-card"><div class="sub-card-head"><span>№1. Dynamic Island</span><span>Капсула</span></div>' +
+    '<div class="scheme-box"><div class="scheme-pill"><span>● online</span><span>•••</span></div></div>' +
+    '<p>Статус online, таймер до смены суток и клик для переключения дня и ночи.</p></div>' +
+    '<div class="sub-card"><div class="sub-card-head"><span>№2. Двор и Обои</span><span>Пятиэтажка</span></div>' +
+    '<div class="scheme-box"><div class="building-scheme">' +
+    '<span class="b-win lit"></span><span class="b-win"></span><span class="b-win lit"></span><span class="b-win"></span><span class="b-win lit"></span>' +
+    '<span class="b-win"></span><span class="b-win lit"></span><span class="b-win"></span><span class="b-win lit"></span><span class="b-win"></span>' +
+    '<span class="b-win lit"></span><span class="b-win"></span><span class="b-win lit"></span><span class="b-win lit"></span><span class="b-win"></span>' +
+    '</div></div><p>Автосмена суток и плавное перетекание при раскрытии на весь экран.</p></div>' +
+    '<div class="sub-card"><div class="sub-card-head"><span>№3. Режим разработчика</span><span>Матрица</span></div>' +
+    '<p>Тумблер полного отключения всех анимаций и эффектов на странице.</p></div>' +
+    '</div></div>' +
+
+    '<div class="glass-card tint-amber" id="cardUpdates">' +
+    '<div class="split-header"><span class="sh-left">Updates</span><span class="sh-center">🚀</span><span class="sh-right">Хроника</span></div>' +
+    '<div class="gta-progress-wrap"><div class="gta-prog-top"><span>OKNA OS // СИСТЕМА АКТИВНА</span><span>8+ АПДЕЙТОВ</span></div>' +
+    '<div class="gta-bar-bg"><div class="gta-bar-fill" style="width:65%;"></div></div>' +
+    '<div class="gta-milestones"><span>✓ Каркас</span><span>✓ Дизайн</span><span>✓ Виджеты</span><span>Плеер</span></div></div>' +
+    '<div class="mini-subcards">' +
+    '<div class="sub-card"><div class="sub-card-head"><span>Dynamic Island</span><span>Готово</span></div><p>Неоновый огонёк online, анимированные эмодзи, обратный отсчёт и раскрытие.</p></div>' +
+    '<div class="sub-card"><div class="sub-card-head"><span>Рабочий стол и Виджеты</span><span>Готово</span></div><p>Плавные аналоговые часы, календарь на месяц, стеклянный Док и индикатор.</p></div>' +
+    '<div class="sub-card"><div class="sub-card-head"><span>Корпус и Карточки</span><span>Готово</span></div><p>Титановый iPhone 17 с тенью, логотип OKNA и ночная тема интерфейса.</p></div>' +
+    '</div></div>' +
+
+    '<div class="glass-card tint-rose" id="cardRoadmap">' +
+    '<div class="split-header"><span class="sh-left">Roadmap</span><span class="sh-center">🗺️</span><span class="sh-right">Планы</span></div>' +
+    '<div class="rm-grid">' +
+    '<div class="rm-mini-card">🎵 <strong>Плеер:</strong> обложка, перемотка и MP3-треки</div>' +
+    '<div class="rm-mini-card">🎨 <strong>Рисовалка:</strong> холст в духе Paint с сохранением</div>' +
+    '<div class="rm-mini-card">📱 <strong>Док-панель:</strong> заполнение ярлыками</div>' +
+    '<div class="rm-mini-card">💬 <strong>Модуль ICQ:</strong> ретро-чат и заметки</div>' +
+    '</div></div>';
+}
+buildRightCards();
+const wRight = document.querySelector('#cardWelcome .sh-right');
+if (wRight) wRight.textContent = 'OKNA';
+const devRight = document.querySelector('#cardDev .sh-right');
+if (devRight) devRight.textContent = 'v0.8';
+/* МОДУЛЬ 2: Уборка v0.8 и живой цикл 4 времён суток (Утро -> День -> Вечер -> Ночь) */
+const cleanDevVer = document.querySelector('#cardDev .sh-right');
+if (cleanDevVer) cleanDevVer.textContent = 'Разработчик';
+
+let phaseIdx = 1;
+const skyPhases = [
+  { name: '🌅 Утро • Туман', img: 'day.png', night: false, fx: '<div class="fx-fog"></div>' },
+  { name: '☀️ День • Снег', img: 'day.png', night: false, fx: '<div class="fx-snow"></div>' },
+  { name: '🌇 Вечер • Рейс', img: 'night.png', night: true, fx: '<div class="fx-plane">✈️</div>' },
+  { name: '🌙 Ночь • Салют', img: 'night.png', night: true, fx: '<div class="fx-comet"></div><div class="fx-tree">🎄</div><div class="fx-firework"></div>' }
+];
+
+function ensureFxLayers() {
+  ['sliderBox', 'iphoneScreen'].forEach(function(id) {
+    const el = document.getElementById(id);
+    if (el && !el.querySelector('.sky-fx-layer')) {
+      const layer = document.createElement('div');
+      layer.className = 'sky-fx-layer';
+      el.appendChild(layer);
+    }
+  });
+}
+
+function applySkyPhase(idx) {
+  ensureFxLayers();
+  phaseIdx = idx % 4;
+  const p = skyPhases[phaseIdx];
+  isDayMode = !p.night;
+  document.body.classList.toggle('night-theme', p.night);
+  document.getElementById('iphoneScreen').style.backgroundImage = "url('" + p.img + "')";
+  document.getElementById('siteBg').style.backgroundImage = "url('" + p.img + "')";
+  const cardImg = document.getElementById('cardHouseImg');
+  if (cardImg) cardImg.src = p.img;
+  const emojiEl = document.getElementById('skyEmoji');
+  if (emojiEl) { emojiEl.textContent = p.night ? '💤' : '👀'; emojiEl.className = 'emoji-anim ' + (p.night ? 'emoji-sleep' : 'emoji-look'); }
+  const lbl = document.getElementById('skyLabel');
+  if (lbl) lbl.textContent = p.name;
+  document.querySelectorAll('.sky-fx-layer').forEach(function(l) { l.innerHTML = p.fx; });
+}
+
+toggleSkyManual = function() { applySkyPhase(phaseIdx + 1); };
+setInterval(function() { if (animationsEnabled) applySkyPhase(phaseIdx + 1); }, 6000);
+const hNow = new Date().getHours();
+applySkyPhase(hNow >= 6 && hNow < 11 ? 0 : hNow >= 11 && hNow < 17 ? 1 : hNow >= 17 && hNow < 21 ? 2 : 3);
+/* МОДУЛЬ 3: Индикатор (1 точка + 1 слово), выход по Home-бару и перетаскивание */
+const singlePageNames = ['Виджеты', 'Приложения', 'Папки'];
+let curSinglePage = 0;
+const w0 = document.getElementById('pWord0');
+if (w0) w0.textContent = singlePageNames[0];
+
+cyclePageDots = function() {
+  curSinglePage = (curSinglePage + 1) % 3;
+  if (w0) w0.textContent = singlePageNames[curSinglePage];
+};
+
+/* Выход из любого открытого окна по нажатию на нижнюю полоску iPhone */
+const homeBarEl = document.querySelector('.ios-home-bar');
+if (homeBarEl) {
+  homeBarEl.title = 'Нажми, чтобы закрыть окно';
+  homeBarEl.addEventListener('click', function() {
+    document.querySelectorAll('.app-window.open').forEach(function(w) { w.classList.remove('open'); });
+  });
+}
+
+/* Перетаскивание ярлыков между рабочим столом и стеклянным Доком */
+let draggedApp = null;
+function initDragAndDrop() {
+  document.querySelectorAll('.app-shortcut').forEach(function(item) {
+    item.setAttribute('draggable', 'true');
+    item.addEventListener('dragstart', function() { draggedApp = item; item.classList.add('dragging'); });
+    item.addEventListener('dragend', function() { item.classList.remove('dragging'); draggedApp = null; });
+  });
+  const dock = document.querySelector('.ios-glass-dock');
+  const appsRow = document.querySelector('.apps-row');
+  [dock, appsRow].forEach(function(zone) {
+    if (!zone) return;
+    zone.addEventListener('dragover', function(e) { e.preventDefault(); if (zone === dock) dock.classList.add('drag-over'); });
+    zone.addEventListener('dragleave', function() { if (zone === dock) dock.classList.remove('drag-over'); });
+    zone.addEventListener('drop', function(e) {
+      e.preventDefault();
+      if (zone === dock) {
+        dock.classList.remove('drag-over');
+        const ph = dock.querySelector('.dock-placeholder-text');
+        if (ph) ph.style.display = 'none';
+      }
+      if (draggedApp) zone.appendChild(draggedApp);
+    });
+  });
+}
+initDragAndDrop();
+/* МОДУЛЬ 4: Вкладки Часов (Таймер, Секундомер, Мир, Стили) и Календарь на весь год */
+let timerLeft = 60, timerInt = null;
+function upgradeClockAndCal() {
+  const cMod = document.getElementById('clockModal');
+  if (cMod && !document.getElementById('cTabWorld')) {
+    cMod.innerHTML =
+      '<div class="app-win-header"><span class="app-win-title">🕒 Часы</span><button class="app-close-btn" onclick="closeAllApps()">Готово</button></div>' +
+      '<div class="c-tab-pane active" id="cTabSw"><div class="digital-big" id="digitalBigClock">00:00:00</div>' +
+      '<div class="sw-box"><div style="font-size:11px;color:#cbd5e1;">Секундомер</div><div class="sw-time" id="swDisplay">00:00</div>' +
+      '<div class="sw-btns"><button class="sw-btn" onclick="startStopwatch()">Старт</button><button class="sw-btn reset" onclick="resetStopwatch()">Сброс</button></div></div>' +
+      '<div style="font-size:11px;color:#94a3b8;">Стиль виджета часов:</div>' +
+      '<div class="style-pills"><button class="st-pill" onclick="setClockStyle(\'\')">Классика</button><button class="st-pill" onclick="setClockStyle(\'style-neon\')">Неон</button><button class="st-pill" onclick="setClockStyle(\'style-gold\')">Золото</button></div></div>' +
+      '<div class="c-tab-pane" id="cTabTimer"><div style="font-size:13px;color:#94a3b8;">Таймер (1 мин)</div><div class="sw-time" id="timerDisplay" style="font-size:42px;">01:00</div>' +
+      '<div class="sw-btns"><button class="sw-btn" onclick="startCdTimer()">Пуск</button><button class="sw-btn reset" onclick="resetCdTimer()">Сброс</button></div></div>' +
+      '<div class="c-tab-pane" id="cTabWorld"><div class="world-map-box"><svg class="world-svg" viewBox="0 0 200 80"><path d="M15,25 Q40,10 60,30 T110,25 T165,35 T190,20" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="3,2"/><circle cx="115" cy="24" r="3" fill="#4ade80"/><circle cx="52" cy="30" r="3" fill="#facc15"/><circle cx="168" cy="34" r="3" fill="#f43f5e"/></svg><div style="font-size:10px;color:#38bdf8;">МИРОВОЕ ВРЕМЯ</div></div>' +
+      '<div class="world-cities"><div class="city-row"><span>🇷🇺 Москва</span><span id="wMsk">--:--</span></div><div class="city-row"><span>🇺🇸 Нью-Йорк</span><span id="wNyc">--:--</span></div><div class="city-row"><span>🇯🇵 Токио</span><span id="wTyo">--:--</span></div></div></div>' +
+      '<div class="clock-tabs-bar"><button class="c-tab-btn active" onclick="switchClockTab(\'cTabSw\',this)">Секундомер</button><button class="c-tab-btn" onclick="switchClockTab(\'cTabTimer\',this)">Таймер</button><button class="c-tab-btn" onclick="switchClockTab(\'cTabWorld\',this)">Мир</button></div>';
+  }
+  const calMod = document.getElementById('calModal');
+  if (calMod) {
+    const yr = new Date().getFullYear();
+    calMod.innerHTML = '<div class="app-win-header"><span class="app-win-title">📅 ' + yr + ' год</span><button class="app-close-btn" onclick="closeAllApps()">Готово</button></div><div class="year-cal-grid" id="yearCalGrid"></div>';
+  }
+}
+function switchClockTab(id, btn) {
+  document.querySelectorAll('.c-tab-pane').forEach(function(p) { p.classList.remove('active'); });
+  document.querySelectorAll('.c-tab-btn').forEach(function(b) { b.classList.remove('active'); });
+  document.getElementById(id).classList.add('active'); btn.classList.add('active');
+}
+function setClockStyle(cls) {
+  const f = document.querySelector('.analog-face');
+  if (f) f.className = 'analog-face ' + cls;
+}
+function startCdTimer() {
+  if (timerInt) return;
+  timerInt = setInterval(function() {
+    if (timerLeft > 0) timerLeft--;
+    document.getElementById('timerDisplay').textContent = Math.floor(timerLeft / 60).toString().padStart(2, '0') + ':' + (timerLeft % 60).toString().padStart(2, '0');
+  }, 1000);
+}
+function resetCdTimer() { clearInterval(timerInt); timerInt = null; timerLeft = 60; document.getElementById('timerDisplay').textContent = '01:00'; }
+
+function buildYearCalendar() {
+  const box = document.getElementById('yearCalGrid'); if (!box) return; box.innerHTML = '';
+  const now = new Date(), yr = now.getFullYear(), cm = now.getMonth(), cd = now.getDate();
+  const mNames = ['Янв', 'Фев', 'Мар', 'Апр', 'Май', 'Июн', 'Июл', 'Авг', 'Сен', 'Окт', 'Ноя', 'Дек'];
+  for (let m = 0; m < 12; m++) {
+    let html = '<div class="mini-m-card"><div class="mini-m-name">' + mNames[m] + '</div><div class="mini-m-days">';
+    let fd = new Date(yr, m, 1).getDay(); fd = fd === 0 ? 6 : fd - 1;
+    const dim = new Date(yr, m + 1, 0).getDate();
+    for (let i = 0; i < fd; i++) html += '<span></span>';
+    for (let d = 1; d <= dim; d++) html += '<span class="' + (m === cm && d === cd ? 'cur' : '') + '">' + d + '</span>';
+    box.innerHTML += html + '</div></div>';
+  }
+}
+const origOpenApp = openApp;
+openApp = function(id) { origOpenApp(id); if (id === 'calModal') buildYearCalendar(); };
+setInterval(function() {
+  const d = new Date();
+  const fmt = function(tz) { try { return d.toLocaleTimeString('ru-RU', { timeZone: tz, hour: '2-digit', minute: '2-digit' }); } catch (e) { return '--:--'; } };
+  if (document.getElementById('wMsk')) { document.getElementById('wMsk').textContent = fmt('Europe/Moscow'); document.getElementById('wNyc').textContent = fmt('America/New_York'); document.getElementById('wTyo').textContent = fmt('Asia/Tokyo'); }
+}, 1000);
+upgradeClockAndCal();
+/* МОДУЛЬ 5: Виджет Плеера + приложение Музыка (Плейлисты, MP3 и тестовый звук) */
+const playlists = {
+  'Зимний эмбиент': [{ t: 'Ночь в Окнах (Тест)', a: 'OKNA Ambient', f: 'track1.mp3', c: '❄️' }, { t: 'Снег за окном', a: 'Lo-Fi Winter', f: 'track2.mp3', c: '🌨️' }],
+  'Ретро / Синт': [{ t: 'Nokia 3310 Pulse', a: 'Retro Wave', f: 'track3.mp3', c: '📟' }, { t: 'Ночной рейс', a: 'Synth Drive', f: 'track4.mp3', c: '✈️' }],
+  'Lo-Fi Чилл': [{ t: 'Утренний туман', a: 'Chill Beats', f: 'track5.mp3', c: '☕' }]
+};
+let curPl = 'Зимний эмбиент', curTr = 0, isPlaying = false, audioEl = new Audio(), testToneInt = null;
+
+function initMusicModule() {
+  const grid = document.querySelector('.home-grid'), apps = document.querySelector('.apps-row'), scr = document.getElementById('iphoneScreen');
+  if (grid && !document.getElementById('musicWidget')) {
+    const mw = document.createElement('div'); mw.className = 'music-widget-card'; mw.id = 'musicWidget';
+    mw.innerHTML = '<div class="mw-top"><div class="mw-cover" id="mwCover">❄️</div><div class="mw-info"><div class="mw-title" id="mwTitle">Ночь в Окнах</div><div class="mw-artist" id="mwArtist">OKNA Ambient</div></div></div>' +
+      '<input type="range" class="mw-seek" id="mwSeek" value="0" max="100" oninput="seekTrack(this.value)">' +
+      '<div class="mw-controls"><button class="mw-btn" onclick="prevTrack()">⏮</button><button class="mw-btn play-main" id="mwPlayBtn" onclick="togglePlay()">▶</button><button class="mw-btn" onclick="nextTrack()">⏭</button></div>';
+    grid.insertBefore(mw, apps);
+  }
+  if (apps && !document.getElementById('musicAppIcon')) {
+    const sc = document.createElement('div'); sc.className = 'app-shortcut'; sc.id = 'musicAppIcon'; sc.onclick = function() { openApp('musicModal'); };
+    sc.innerHTML = '<div class="app-icon-glass">🎵</div><span class="app-label">Музыка</span>';
+    apps.appendChild(sc);
+    if (typeof initDragAndDrop === 'function') initDragAndDrop();
+  }
+  if (scr && !document.getElementById('musicModal')) {
+    const mm = document.createElement('div'); mm.className = 'app-window'; mm.id = 'musicModal';
+    mm.innerHTML = '<div class="app-win-header"><span class="app-win-title">🎵 Музыка</span><button class="app-close-btn" onclick="closeAllApps()">Готово</button></div>' +
+      '<div class="pl-pills" id="plPills"></div><div class="track-list" id="trackList"></div>' +
+      '<div class="mp3-guide"><strong>Как загрузить свой трек:</strong> положи MP3-файл в папку <code>okna</code> под именем <code>track1.mp3</code> (или <code>track2.mp3</code>). Пока файла нет, плеер играет мягкий тестовый эмбиент-сигнал!</div>';
+    scr.appendChild(mm);
+  }
+  renderMusicUI();
+}
+function renderMusicUI() {
+  const tr = playlists[curPl][curTr];
+  document.getElementById('mwCover').textContent = tr.c; document.getElementById('mwTitle').textContent = tr.t; document.getElementById('mwArtist').textContent = tr.a;
+  document.getElementById('mwPlayBtn').textContent = isPlaying ? '⏸' : '▶';
+  const pills = document.getElementById('plPills'), list = document.getElementById('trackList');
+  if (!pills || !list) return;
+  pills.innerHTML = Object.keys(playlists).map(function(p) { return '<button class="pl-pill ' + (p === curPl ? 'active' : '') + '" onclick="selectPl(\'' + p + '\')">' + p + '</button>'; }).join('');
+  list.innerHTML = playlists[curPl].map(function(item, i) { return '<div class="track-item ' + (i === curTr ? 'active' : '') + '" onclick="playIndex(' + i + ')"><span>' + item.c + ' ' + item.t + '</span><span style="font-size:10px;opacity:0.7;">' + item.f + '</span></div>'; }).join('');
+}
+function selectPl(p) { curPl = p; curTr = 0; renderMusicUI(); }
+function playIndex(i) { curTr = i; isPlaying = false; togglePlay(); }
+function togglePlay() {
+  isPlaying = !isPlaying; clearInterval(testToneInt); audioEl.pause();
+  if (isPlaying) {
+    audioEl.src = playlists[curPl][curTr].f;
+    audioEl.play().catch(function() {
+      let prog = 0;
+      testToneInt = setInterval(function() { prog = (prog + 2) % 100; document.getElementById('mwSeek').value = prog; }, 300);
+    });
+  }
+  renderMusicUI();
+}
+function nextTrack() { curTr = (curTr + 1) % playlists[curPl].length; if (isPlaying) { isPlaying = false; togglePlay(); } else renderMusicUI(); }
+function prevTrack() { curTr = (curTr - 1 + playlists[curPl].length) % playlists[curPl].length; if (isPlaying) { isPlaying = false; togglePlay(); } else renderMusicUI(); }
+function seekTrack(v) { if (audioEl.duration) audioEl.currentTime = (v / 100) * audioEl.duration; }
+audioEl.ontimeupdate = function() { if (audioEl.duration) document.getElementById('mwSeek').value = (audioEl.currentTime / audioEl.duration) * 100; };
+initMusicModule();

@@ -55,3 +55,56 @@ body.night-theme .app-icon-glass { background: rgba(15, 23, 42, 0.52); border-co
 .cal-cell { aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; border-radius: 50%; background: rgba(255, 255, 255, 0.08); }
 .cal-cell.empty { background: transparent; }
 .cal-cell.today { background: #ef4444; color: #ffffff; font-weight: 800; box-shadow: 0 0 12px rgba(239, 68, 68, 0.7); }
+/* МОДУЛЬ 4: Улучшенные часы (стили циферблата, вкладки, карта мира) и годовой календарь */
+.analog-face { border: 3px solid rgba(255, 255, 255, 0.95) !important; box-shadow: inset 0 3px 10px rgba(15, 23, 42, 0.25), 0 6px 18px rgba(0, 0, 0, 0.25) !important; }
+.analog-face.style-neon { background: radial-gradient(circle, #061826 45%, #020813 100%) !important; border-color: #38bdf8 !important; box-shadow: 0 0 16px rgba(56, 189, 248, 0.45) !important; }
+.analog-face.style-neon .clock-num { color: #38bdf8 !important; }
+.analog-face.style-neon .hand-hour, .analog-face.style-neon .hand-min { background: #38bdf8 !important; }
+.analog-face.style-gold { background: radial-gradient(circle, #fefce8 50%, #fde68a 100%) !important; border-color: #f59e0b !important; }
+.analog-face.style-gold .clock-num, .analog-face.style-gold .hand-hour { color: #78350f !important; background: #78350f !important; }
+
+.clock-tabs-bar { display: flex; gap: 6px; background: rgba(255, 255, 255, 0.1); padding: 4px; border-radius: 14px; margin-top: 8px; }
+.c-tab-btn { flex: 1; border: none; background: transparent; color: #cbd5e1; font-size: 11px; font-weight: 700; padding: 6px 4px; border-radius: 10px; cursor: pointer; transition: 0.2s; }
+.c-tab-btn.active { background: #0284c7; color: #ffffff; }
+.c-tab-pane { display: none; flex: 1; flex-direction: column; align-items: center; justify-content: center; gap: 12px; width: 100%; }
+.c-tab-pane.active { display: flex; }
+
+/* Лёгкая схематичная карта мира для мирового времени */
+.world-map-box { width: 100%; padding: 12px; border-radius: 16px; background: rgba(2, 132, 199, 0.14); border: 1px solid rgba(56, 189, 248, 0.3); text-align: center; }
+.world-svg { width: 100%; height: 85px; opacity: 0.85; }
+.world-cities { display: flex; flex-direction: column; gap: 6px; width: 100%; margin-top: 8px; }
+.city-row { display: flex; justify-content: space-between; padding: 6px 12px; border-radius: 10px; background: rgba(255, 255, 255, 0.08); font-size: 12px; font-weight: 700; }
+
+/* Выбор стиля виджета часов */
+.style-pills { display: flex; gap: 6px; margin-top: 6px; }
+.st-pill { border: 1px solid rgba(255, 255, 255, 0.25); background: rgba(255, 255, 255, 0.1); color: #fff; font-size: 10.5px; font-weight: 700; padding: 5px 10px; border-radius: 10px; cursor: pointer; }
+.st-pill:hover { background: #0284c7; }
+
+/* Сетка календаря на весь год (12 месяцев) */
+.year-cal-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; overflow-y: auto; max-height: 540px; padding-right: 2px; }
+.mini-m-card { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 12px; padding: 6px; }
+.mini-m-name { font-size: 10px; font-weight: 800; color: #38bdf8; text-align: center; margin-bottom: 4px; }
+.mini-m-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 1px; font-size: 7.5px; text-align: center; color: #e2e8f0; }
+.mini-m-days span.cur { background: #ef4444; color: #fff; border-radius: 50%; font-weight: 900; }
+/* МОДУЛЬ 5: Виджет Плеера на рабочем столе и приложение Музыка */
+.music-widget-card { border-radius: 26px; background: rgba(255, 255, 255, 0.24); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px); border: 1px solid rgba(255, 255, 255, 0.4); box-shadow: 0 10px 26px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.45); padding: 12px 14px; color: #ffffff; display: flex; flex-direction: column; gap: 8px; }
+body.night-theme .music-widget-card { background: rgba(15, 23, 42, 0.56); border-color: rgba(255, 255, 255, 0.18); }
+.mw-top { display: flex; align-items: center; gap: 11px; }
+.mw-cover { width: 46px; height: 46px; border-radius: 12px; background: linear-gradient(135deg, #0284c7, #7c3aed, #f43f5e); display: flex; align-items: center; justify-content: center; font-size: 20px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3); flex-shrink: 0; }
+.mw-info { flex: 1; min-width: 0; }
+.mw-title { font-size: 13px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 0 1px 3px rgba(0,0,0,0.4); }
+.mw-artist { font-size: 10.5px; color: rgba(255, 255, 255, 0.78); }
+.mw-seek { width: 100%; accent-color: #38bdf8; height: 4px; cursor: pointer; }
+.mw-controls { display: flex; justify-content: center; align-items: center; gap: 18px; }
+.mw-btn { background: none; border: none; color: #ffffff; font-size: 16px; cursor: pointer; transition: transform 0.15s; }
+.mw-btn:hover { transform: scale(1.18); }
+.mw-btn.play-main { width: 32px; height: 32px; border-radius: 50%; background: rgba(255, 255, 255, 0.24); display: flex; align-items: center; justify-content: center; font-size: 14px; }
+
+/* Приложение Музыка: плейлисты, список треков и инструкция загрузки MP3 */
+.pl-pills { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; }
+.pl-pill { border: 1px solid rgba(255, 255, 255, 0.25); background: rgba(255, 255, 255, 0.1); color: #fff; font-size: 10.5px; font-weight: 700; padding: 5px 10px; border-radius: 12px; cursor: pointer; white-space: nowrap; }
+.pl-pill.active { background: #0284c7; border-color: #38bdf8; }
+.track-list { display: flex; flex-direction: column; gap: 6px; max-height: 220px; overflow-y: auto; margin: 8px 0; }
+.track-item { display: flex; justify-content: space-between; align-items: center; padding: 8px 11px; border-radius: 12px; background: rgba(255, 255, 255, 0.08); font-size: 12px; cursor: pointer; }
+.track-item.active { background: rgba(56, 189, 248, 0.25); border: 1px solid #38bdf8; }
+.mp3-guide { font-size: 10.5px; line-height: 1.4; color: #cbd5e1; background: rgba(2, 6, 23, 0.45); border: 1px dashed rgba(56, 189, 248, 0.45); border-radius: 12px; padding: 9px 11px; }

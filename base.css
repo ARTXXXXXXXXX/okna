@@ -99,3 +99,63 @@ body.night-theme .modal-box { background: rgba(15, 23, 42, 0.94); color: #f8fafc
 .lb-bar { display: flex; gap: 10px; background: rgba(15, 23, 42, 0.8); padding: 8px 16px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.18); color: #fff; font-size: 12px; align-items: center; }
 .lb-btn { background: rgba(255,255,255,0.15); color: #fff; border: none; padding: 5px 12px; border-radius: 12px; font-weight: 700; cursor: pointer; }
 .lb-btn.active { background: #0284c7; }
+/* МОДУЛЬ 1: Улучшенные оттенки, градиентные капсулы заголовков и уборка лишнего */
+.expand-card-btn, .card-mini-nav { display: none !important; }
+.card-slide { display: block !important; }
+
+.tint-blue { background: rgba(212, 236, 255, 0.88) !important; border-color: rgba(2, 132, 199, 0.35) !important; --accent: #0284c7; --grad: linear-gradient(90deg, #0284c7, #38bdf8); }
+body.night-theme .tint-blue { background: rgba(10, 38, 72, 0.84) !important; --accent: #38bdf8; }
+.tint-teal { background: rgba(208, 247, 240, 0.88) !important; border-color: rgba(13, 148, 136, 0.35) !important; --accent: #0d9488; --grad: linear-gradient(90deg, #0d9488, #2dd4bf); }
+body.night-theme .tint-teal { background: rgba(9, 48, 48, 0.84) !important; --accent: #2dd4bf; }
+.tint-violet { background: rgba(232, 222, 255, 0.88) !important; border-color: rgba(124, 58, 237, 0.35) !important; --accent: #7c3aed; --grad: linear-gradient(90deg, #7c3aed, #a78bfa); }
+body.night-theme .tint-violet { background: rgba(36, 20, 68, 0.84) !important; --accent: #a78bfa; }
+.tint-amber { background: rgba(255, 238, 212, 0.88) !important; border-color: rgba(217, 119, 6, 0.35) !important; --accent: #d97706; --grad: linear-gradient(90deg, #d97706, #fbbf24); }
+body.night-theme .tint-amber { background: rgba(54, 34, 12, 0.84) !important; --accent: #fbbf24; }
+.tint-rose { background: rgba(255, 222, 234, 0.88) !important; border-color: rgba(225, 29, 72, 0.35) !important; --accent: #e11d48; --grad: linear-gradient(90deg, #e11d48, #fb7185); }
+body.night-theme .tint-rose { background: rgba(56, 16, 32, 0.84) !important; --accent: #fb7185; }
+
+/* Градиентная капсула заголовка с белым текстом и эмодзи по центру */
+.split-header {
+  background: var(--grad, linear-gradient(90deg, #0284c7, #0d9488));
+  padding: 7px 14px !important;
+  border-radius: 16px;
+  margin-bottom: 12px !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+.split-header .sh-left, .split-header .sh-right { color: #ffffff !important; text-shadow: 0 1px 2px rgba(0,0,0,0.2); font-size: 11.5px !important; }
+#cardDev .split-header { background: linear-gradient(90deg, #043915, #008f11) !important; border: 1px solid #00ff41; }
+
+/* Схема пятиэтажки в карточке ИИнтерактивы */
+.building-scheme { display: grid; grid-template-columns: repeat(5, 1fr); gap: 3px; width: 110px; padding: 5px; border: 1.5px solid var(--accent); border-radius: 6px; background: rgba(15, 23, 42, 0.15); }
+.b-win { height: 7px; border-radius: 1.5px; background: rgba(148, 163, 184, 0.4); }
+.b-win.lit { background: #facc15; box-shadow: 0 0 5px #facc15; }
+
+/* Улучшенная шкала Updates с отметками этапов без 38% */
+.gta-milestones { display: flex; justify-content: space-between; font-size: 9.5px; font-weight: 700; color: var(--accent); margin-top: 5px; }
+.rm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+.rm-mini-card { padding: 8px; border-radius: 12px; background: rgba(255, 255, 255, 0.55); border: 1px solid rgba(100, 116, 139, 0.2); font-size: 11.5px; line-height: 1.35; }
+body.night-theme .rm-mini-card { background: rgba(15, 23, 42, 0.55); border-color: rgba(255,255,255,0.1); }
+/* МОДУЛЬ 2: Живой двор (Утро-туман, День-снег, Вечер-самолёт, Ночь-ёлка, комета и салют) */
+.sky-fx-layer { position: absolute; inset: 0; pointer-events: none; overflow: hidden; border-radius: inherit; z-index: 2; }
+.fx-fog { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(226, 232, 240, 0.55) 0%, rgba(255, 255, 255, 0.15) 70%); backdrop-filter: blur(2px); animation: fogDrift 6s infinite alternate ease-in-out; }
+@keyframes fogDrift { 0% { opacity: 0.45; transform: translateX(-8px); } 100% { opacity: 0.85; transform: translateX(8px); } }
+
+.fx-snow { position: absolute; inset: 0; background-image: radial-gradient(2.5px 2.5px at 20px 30px, #fff, transparent), radial-gradient(2px 2px at 80px 70px, #fff, transparent), radial-gradient(3px 3px at 140px 40px, #fff, transparent), radial-gradient(2px 2px at 200px 90px, #fff, transparent); background-size: 240px 140px; animation: snowFall 4s linear infinite; }
+@keyframes snowFall { from { background-position: 0 0; } to { background-position: 30px 140px; } }
+
+.fx-plane { position: absolute; top: 18%; left: -30px; font-size: 14px; filter: drop-shadow(0 0 6px #fb923c); animation: planeFly 9s linear infinite; }
+@keyframes planeFly { 0% { left: -15%; top: 22%; } 100% { left: 115%; top: 10%; } }
+
+.fx-comet { position: absolute; top: 8%; right: -20px; width: 45px; height: 2px; background: linear-gradient(90deg, #ffffff, transparent); box-shadow: 0 0 8px #38bdf8; transform: rotate(-28deg); animation: cometStreak 5s infinite ease-in; }
+@keyframes cometStreak { 0% { opacity: 0; transform: translate(0, 0) rotate(-28deg); } 15% { opacity: 1; } 35% { opacity: 0; transform: translate(-260px, 140px) rotate(-28deg); } 100% { opacity: 0; } }
+
+/* Новогодняя ёлка с мерцающей гирляндой и салют в небе */
+.fx-tree { position: absolute; bottom: 14%; left: 22%; font-size: 24px; filter: drop-shadow(0 0 8px #22c55e); animation: treeGlow 1.4s infinite alternate; }
+@keyframes treeGlow { 0% { filter: drop-shadow(0 0 4px #22c55e); } 50% { filter: drop-shadow(0 0 12px #facc15); } 100% { filter: drop-shadow(0 0 12px #f43f5e); } }
+
+.fx-firework { position: absolute; top: 20%; left: 58%; width: 6px; height: 6px; border-radius: 50%; animation: fwBurst 3.2s infinite ease-out; }
+@keyframes fwBurst {
+  0%, 100% { opacity: 0; box-shadow: 0 0 #f43f5e, 0 0 #38bdf8, 0 0 #facc15, 0 0 #a855f7; }
+  45% { opacity: 1; box-shadow: -22px -18px 0 1px #f43f5e, 24px -14px 0 1px #38bdf8, -16px 20px 0 1px #facc15, 20px 18px 0 1px #a855f7, 0 -26px 0 1px #4ade80; }
+  75% { opacity: 0; box-shadow: -30px -24px 0 0px #f43f5e, 32px -20px 0 0px #38bdf8, -22px 26px 0 0px #facc15, 26px 24px 0 0px #a855f7, 0 -34px 0 0px #4ade80; }
+}
