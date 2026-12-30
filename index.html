@@ -6,12 +6,12 @@
 <title>ОКНА — личный сайт</title>
 <link rel="stylesheet" href="base.css">
 <link rel="stylesheet" href="iphone.css">
+<link rel="stylesheet" href="widgets.css">
 </head>
 <body>
 <div class="site-bg" id="siteBg"></div>
 
 <div class="layout">
-  <!-- ЛЕВАЯ КОЛОНКА -->
   <div class="side-column">
     <div class="glass-card welcome-card">
       <h1 class="welcome-title">Привет, это мой вайбкодинг сайт!</h1>
@@ -24,35 +24,33 @@
         <div class="card-icon">🪟</div>
         <h2 class="card-title">Сайт ОКНА</h2>
       </div>
-      <p class="card-text">Личный авторский уголок в стиле мобильного рабочего стола. За каждым окном и ярлыком здесь со временем появятся заметки, музыка и мини-приложения.</p>
-      <div class="slider-box" id="sliderBox" onclick="openLightbox()" title="Нажми, чтобы открыть на весь экран">
-        <img id="cardHouseImg" src="day.png" alt="Вид из окна">
+      <div class="slider-box" id="sliderBox" onclick="openLightbox()">
+        <img id="cardHouseImg" src="day.png" alt="Смена суток">
+        <span class="slider-zoom-badge">🔍 Раскрыть</span>
         <div class="slider-dots" onclick="event.stopPropagation()">
           <span class="dot active" id="dot0" onclick="setSlide(0)"></span>
           <span class="dot" id="dot1" onclick="setSlide(1)"></span>
         </div>
       </div>
+      <p class="card-text">Личный авторский уголок в стиле мобильного рабочего стола. За каждым окном и ярлыком здесь со временем появятся заметки, музыка и мини-приложения.</p>
     </div>
 
     <div class="glass-card">
       <span class="card-tag">Рабочий стол</span>
       <div class="card-head">
         <div class="card-icon">📱</div>
-        <h2 class="card-title">Экран 1</h2>
+        <h2 class="card-title">Экран 1 и Док</h2>
       </div>
       <ul class="plan-list">
-        <li>Добавлен пустой стеклянный Док внизу экрана под будущие ярлыки</li>
-        <li>Добавлены анимированные точки переключения страниц</li>
-        <li>Установлены живые фоновые картинки по времени суток</li>
+        <li>Добавлены стеклянные виджеты «Аналоговые часы» и «Календарь»</li>
+        <li>Добавлены ярлыки приложений с раскрытием окон внутри экрана</li>
+        <li>Увеличен стеклянный Док и добавлена кнопка-точки экранов</li>
       </ul>
     </div>
   </div>
 
-  <!-- ЦЕНТР: РЕАЛИСТИЧНЫЙ IPHONE 17 НА СТОЛЕ -->
   <div class="iphone-stage">
-    <div class="desk-shadow"></div>
     <div class="iphone17-body">
-      <div class="earpiece-slit"></div>
       <div class="antenna-line ant-tl"></div>
       <div class="antenna-line ant-tr"></div>
       <div class="antenna-line ant-bl"></div>
@@ -63,6 +61,7 @@
       <div class="hw-btn hw-power"></div>
 
       <div class="iphone17-bezel">
+        <div class="earpiece-slit"></div>
         <div class="iphone17-screen" id="iphoneScreen">
           <div class="screen-glare"></div>
           <div class="screen-top-shade"></div>
@@ -71,33 +70,104 @@
             <div class="status-clock" id="liveClock">00:00</div>
             <div class="dynamic-island" id="timeBadge" onclick="toggleSkyManual()" title="Нажми, чтобы переключить день и ночь">
               <div class="island-compact">
-                <span class="neon-beacon"><span></span></span>
+                <span class="neon-dot-wrap"><span class="neon-dot-core"></span></span>
                 <span id="skyEmoji" class="emoji-anim emoji-sleep">💤</span>
                 <span class="typing-dots"><span></span><span></span><span></span></span>
               </div>
               <div class="island-expanded">
-                <span class="online-pill"><span class="neon-beacon"><span></span></span>online</span>
+                <span class="neon-dot-wrap"><span class="neon-dot-core"></span></span>
+                <span class="online-text">online</span>
                 <span id="skyLabel">Ночь в Окнах</span>
                 <span class="island-countdown" id="islandTimer">00:00:00</span>
               </div>
             </div>
-            <div class="status-date" id="liveDate">-- ---</div>
+            <div class="status-date" id="liveDate">-- ---, --</div>
           </div>
 
-          <div class="screen-widgets-area">
-            <div class="page-dots-bar" title="Страницы рабочего стола">
-              <span></span><span></span><span></span>
+          <div class="home-grid">
+            <div class="widgets-row">
+              <div class="glass-widget" onclick="openApp('clockModal')" title="Открыть Часы">
+                <div class="analog-face">
+                  <span class="clock-num num-12">12</span>
+                  <span class="clock-num num-3">3</span>
+                  <span class="clock-num num-6">6</span>
+                  <span class="clock-num num-9">9</span>
+                  <div class="hand hand-hour" id="hourHand"></div>
+                  <div class="hand hand-min" id="minHand"></div>
+                  <div class="hand hand-sec" id="secHand"></div>
+                  <div class="clock-center-dot"></div>
+                </div>
+              </div>
+
+              <div class="glass-widget cal-widget" onclick="openApp('calModal')" title="Открыть Календарь">
+                <div class="cal-weekday" id="calWidgetWeekday">ВТОРНИК</div>
+                <div class="cal-big-day" id="calWidgetDay">29</div>
+                <div class="cal-sub" id="calWidgetSub">дек 2026</div>
+              </div>
             </div>
-            <div class="ios-dock" title="Панель для будущих ярлыков"></div>
+
+            <div class="apps-row">
+              <div class="app-shortcut" onclick="openApp('clockModal')">
+                <div class="app-icon-glass">🕒</div>
+                <span class="app-label">Часы</span>
+              </div>
+              <div class="app-shortcut" onclick="openApp('calModal')">
+                <div class="app-icon-glass">📅</div>
+                <span class="app-label">Календарь</span>
+              </div>
+            </div>
           </div>
 
-          <div class="ios-home-bar"><span></span></div>
+          <div class="screen-bottom-area">
+            <div class="page-dots-pill" onclick="cyclePageDots()" title="Нажми для переключения">
+              <div class="dots-cluster">
+                <span class="active" id="pDot0"></span>
+                <span id="pDot1"></span>
+                <span id="pDot2"></span>
+              </div>
+              <span class="page-pill-label" id="pagePillLabel">1 • Виджеты</span>
+            </div>
+            <div class="ios-glass-dock">
+              <span class="dock-placeholder-text">Док-панель для будущих ярлыков</span>
+            </div>
+            <div class="ios-home-bar"><span></span></div>
+          </div>
+
+          <div class="app-window" id="clockModal">
+            <div class="app-win-header">
+              <span class="app-win-title">🕒 Часы</span>
+              <button class="app-close-btn" onclick="closeAllApps()">Готово</button>
+            </div>
+            <div class="clock-app-body">
+              <div class="digital-big" id="digitalBigClock">00:00:00</div>
+              <div class="sw-box">
+                <div style="font-size:12px; color:#cbd5e1;">Секундомер</div>
+                <div class="sw-time" id="swDisplay">00:00</div>
+                <div class="sw-btns">
+                  <button class="sw-btn" onclick="startStopwatch()">Старт</button>
+                  <button class="sw-btn reset" onclick="resetStopwatch()">Сброс</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="app-window" id="calModal">
+            <div class="app-win-header">
+              <span class="app-win-title">📅 Календарь</span>
+              <button class="app-close-btn" onclick="closeAllApps()">Готово</button>
+            </div>
+            <div class="cal-app-body">
+              <div class="cal-month-head" id="calMonthHead">Декабрь 2026</div>
+              <div class="cal-grid" id="calGrid"></div>
+            </div>
+          </div>
+
         </div>
       </div>
     </div>
+    <div class="iphone-floor-shadow"></div>
   </div>
 
-  <!-- ПРАВАЯ КОЛОНКА -->
   <div class="side-column">
     <div class="glass-card">
       <span class="card-tag">Фишки сайта</span>
@@ -105,13 +175,22 @@
         <div class="card-icon">✨</div>
         <h2 class="card-title">Интерактивы</h2>
       </div>
-      <div class="mini-demos">
-        <div class="demo-pill"><span class="demo-dot-glow"></span> №1 Капсула</div>
-        <div class="demo-pill"><span class="demo-zoom-icon">🖼️</span> №2 Просмотр</div>
+      <div class="mini-demo-row">
+        <div class="mini-demo-box">
+          <div class="mini-pill-demo">
+            <span class="neon-dot-wrap"><span class="neon-dot-core"></span></span>
+            <span>💤 / 👀</span>
+          </div>
+          <span>№1. Капсула</span>
+        </div>
+        <div class="mini-demo-box">
+          <div class="mini-sky-demo">☀️ ⇄ 🌙</div>
+          <span>№2. Галерея</span>
+        </div>
       </div>
       <ul class="plan-list">
-        <li><strong>№1. Dynamic Island:</strong> наведение раскрывает статус online и таймер отсчёта; клик меняет день и ночь.</li>
-        <li><strong>№2. Слайдер в «О проекте»:</strong> авто-смена каждые 5 сек, клик раскрывает на весь экран и переключает сутки.</li>
+        <li><strong>№1. Dynamic Island:</strong> показывает статус online, живой обратный отсчёт и меняет сутки по клику.</li>
+        <li><strong>№2. Слайдер в «О проекте»:</strong> меняет кадры каждые 5 сек и раскрывается на весь экран с переключателем дня и ночи.</li>
       </ul>
       <div class="time-schedule">
         <span>☀️ День: <strong>07:00 – 20:00</strong></span>
@@ -126,9 +205,9 @@
         <h2 class="card-title">Что нового</h2>
       </div>
       <ul class="plan-list">
-        <li>В Dynamic Island добавлен неоновый маячок online в покое и живой таймер при раскрытии</li>
-        <li>Появился пустой стеклянный Док, тень корпуса и дата с месяцем</li>
-        <li>В просмотре на весь экран добавлена анимация и смена дня/ночи по клику</li>
+        <li>На экран добавлены стеклянные виджеты «Аналоговые часы» и «Календарь»</li>
+        <li>Появились ярлыки приложений, открывающие окна прямо внутри iPhone</li>
+        <li>Увеличен стеклянный Док и добавлена смена подписи у трёх точек</li>
       </ul>
     </div>
 
@@ -139,24 +218,24 @@
         <h2 class="card-title">Планы</h2>
       </div>
       <ul class="plan-list">
-        <li>Добавить первые виджеты и ярлыки на экран iPhone 17 и в стеклянный Док</li>
+        <li>Добавить плеер iPod / Winamp для прослушивания твоих MP3-треков</li>
+        <li>Встроить мини-рисовалку в стиле Paint с сохранением рисунка</li>
         <li>Оформить карточки с личными заметками об авторе</li>
-        <li>Встроить мини-плеер для фоновой эмбиент-музыки</li>
         <li>Собрать отдельный модуль общения в духе старой ICQ</li>
       </ul>
     </div>
   </div>
 </div>
 
-<!-- Модальный просмотр с переключением дня и ночи по клику -->
 <div class="lightbox" id="lightbox" onclick="closeLightbox()">
-  <div class="lightbox-inner" onclick="toggleLightboxSlide(event)">
-    <img id="lightboxImg" src="day.png" alt="Полный вид">
+  <img id="lightboxImg" src="day.png" alt="Просмотр" onclick="event.stopPropagation()">
+  <div class="lb-controls" onclick="event.stopPropagation()">
+    <button class="lb-btn" id="lbDayBtn" onclick="updateLightboxImage(0)">☀️ День</button>
+    <button class="lb-btn" id="lbNightBtn" onclick="updateLightboxImage(1)">🌙 Ночь</button>
+    <button class="lb-btn" onclick="closeLightbox()">✕ Закрыть</button>
   </div>
-  <div class="lightbox-hint">Нажми на картинку, чтобы переключить день и ночь • Нажми вокруг, чтобы закрыть</div>
 </div>
 
 <script src="script.js"></script>
 </body>
 </html>
-

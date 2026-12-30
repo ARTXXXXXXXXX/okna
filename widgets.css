@@ -1,0 +1,67 @@
+/* Сетка рабочего стола внутри экрана */
+.home-grid { position: relative; z-index: 5; flex: 1; padding: 12px 20px; display: flex; flex-direction: column; gap: 18px; }
+
+/* Ряд квадратных стеклянных виджетов */
+.widgets-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.glass-widget { aspect-ratio: 1 / 1; border-radius: 26px; background: rgba(255, 255, 255, 0.24); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.38); box-shadow: 0 10px 26px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.45); padding: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; transition: transform 0.22s ease, background 0.3s ease; user-select: none; }
+.glass-widget:hover { transform: scale(1.03); background: rgba(255, 255, 255, 0.32); }
+body.night-theme .glass-widget { background: rgba(15, 23, 42, 0.46); border-color: rgba(255, 255, 255, 0.18); }
+
+/* Виджет 1: Аналоговые часы iOS */
+.analog-face { position: relative; width: 112px; height: 112px; border-radius: 50%; background: rgba(255, 255, 255, 0.85); box-shadow: inset 0 2px 8px rgba(15, 23, 42, 0.15), 0 4px 12px rgba(0, 0, 0, 0.15); border: 2px solid rgba(255, 255, 255, 0.9); }
+body.night-theme .analog-face { background: rgba(15, 23, 42, 0.88); border-color: rgba(255, 255, 255, 0.22); }
+.clock-num { position: absolute; font-size: 11px; font-weight: 800; color: #0f172a; }
+body.night-theme .clock-num { color: #f8fafc; }
+.num-12 { top: 5px; left: 50%; transform: translateX(-50%); }
+.num-3 { right: 7px; top: 50%; transform: translateY(-50%); }
+.num-6 { bottom: 5px; left: 50%; transform: translateX(-50%); }
+.num-9 { left: 7px; top: 50%; transform: translateY(-50%); }
+
+.hand { position: absolute; bottom: 50%; left: 50%; transform-origin: bottom center; border-radius: 4px; }
+.hand-hour { width: 3.5px; height: 28px; background: #0f172a; margin-left: -1.75px; }
+.hand-min { width: 2.5px; height: 40px; background: #334155; margin-left: -1.25px; }
+.hand-sec { width: 1.5px; height: 44px; background: #f97316; margin-left: -0.75px; }
+body.night-theme .hand-hour { background: #ffffff; }
+body.night-theme .hand-min { background: #cbd5e1; }
+.clock-center-dot { position: absolute; top: 50%; left: 50%; width: 7px; height: 7px; border-radius: 50%; background: #f97316; transform: translate(-50%, -50%); border: 1.5px solid #fff; }
+
+/* Виджет 2: Календарь iOS */
+.cal-widget { justify-content: space-between; align-items: flex-start; padding: 16px 18px; }
+.cal-weekday { font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.8px; color: #ef4444; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.25); }
+body.night-theme .cal-weekday { color: #f87171; }
+.cal-big-day { font-size: 48px; font-weight: 800; line-height: 1; color: #ffffff; text-shadow: 0 2px 10px rgba(15, 23, 42, 0.35); margin: 2px 0; }
+.cal-sub { font-size: 11px; font-weight: 600; color: rgba(255, 255, 255, 0.88); text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35); }
+
+/* Ряд стеклянных ярлыков приложений */
+.apps-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; padding: 0 4px; }
+.app-shortcut { display: flex; flex-direction: column; align-items: center; gap: 6px; cursor: pointer; user-select: none; }
+.app-icon-glass { width: 62px; height: 62px; border-radius: 18px; background: rgba(255, 255, 255, 0.28); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border: 1px solid rgba(255, 255, 255, 0.45); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.5); display: flex; align-items: center; justify-content: center; font-size: 26px; transition: transform 0.2s ease, background 0.25s ease; }
+.app-shortcut:hover .app-icon-glass { transform: translateY(-3px) scale(1.05); background: rgba(255, 255, 255, 0.4); }
+body.night-theme .app-icon-glass { background: rgba(15, 23, 42, 0.52); border-color: rgba(255, 255, 255, 0.2); }
+.app-label { font-size: 11px; font-weight: 600; color: #ffffff; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65); text-align: center; }
+
+/* Всплывающие стеклянные окна приложений внутри iPhone */
+.app-window { position: absolute; inset: 0; z-index: 25; background: rgba(15, 23, 42, 0.58); backdrop-filter: blur(26px); -webkit-backdrop-filter: blur(26px); padding: 56px 20px 26px; display: flex; flex-direction: column; justify-content: space-between; color: #ffffff; opacity: 0; pointer-events: none; transform: scale(0.9); transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+.app-window.open { opacity: 1; pointer-events: auto; transform: scale(1); }
+.app-win-header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; border-bottom: 1px solid rgba(255, 255, 255, 0.16); }
+.app-win-title { font-size: 18px; font-weight: 800; }
+.app-close-btn { background: rgba(255, 255, 255, 0.18); border: none; color: #ffffff; font-size: 12px; font-weight: 700; padding: 6px 14px; border-radius: 14px; cursor: pointer; }
+.app-close-btn:hover { background: rgba(255, 255, 255, 0.3); }
+
+/* Содержимое окна Часов и Секундомера */
+.clock-app-body { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; }
+.digital-big { font-size: 46px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: 1px; }
+.sw-box { width: 100%; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 20px; padding: 16px; text-align: center; }
+.sw-time { font-size: 28px; font-weight: 700; font-variant-numeric: tabular-nums; margin: 8px 0 12px; color: #38bdf8; }
+.sw-btns { display: flex; gap: 10px; justify-content: center; }
+.sw-btn { border: none; padding: 8px 16px; border-radius: 14px; font-size: 12px; font-weight: 700; cursor: pointer; color: #fff; background: #0284c7; }
+.sw-btn.reset { background: rgba(255, 255, 255, 0.2); }
+
+/* Сетка раскрытого Календаря */
+.cal-app-body { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 12px; }
+.cal-month-head { font-size: 16px; font-weight: 700; text-align: center; color: #38bdf8; text-transform: capitalize; }
+.cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; text-align: center; }
+.cal-dow { font-size: 11px; font-weight: 700; color: #94a3b8; padding-bottom: 4px; }
+.cal-cell { aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; border-radius: 50%; background: rgba(255, 255, 255, 0.08); }
+.cal-cell.empty { background: transparent; }
+.cal-cell.today { background: #ef4444; color: #ffffff; font-weight: 800; box-shadow: 0 0 12px rgba(239, 68, 68, 0.7); }
