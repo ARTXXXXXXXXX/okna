@@ -453,3 +453,222 @@ function prevTrack() { curTr = (curTr - 1 + playlists[curPl].length) % playlists
 function seekTrack(v) { if (audioEl.duration) audioEl.currentTime = (v / 100) * audioEl.duration; }
 audioEl.ontimeupdate = function() { if (audioEl.duration) document.getElementById('mwSeek').value = (audioEl.currentTime / audioEl.duration) * 100; };
 initMusicModule();
+/* ЧИСТЫЙ СТИЛЬ: тонкий шрифт и аккуратная векторная иконка пятиэтажки */
+const fontLink = document.createElement('link');
+fontLink.rel = 'stylesheet';
+fontLink.href = 'https://googleapis.com';
+document.head.appendChild(fontLink);
+
+const cleanCss = document.createElement('style');
+cleanCss.textContent =
+  'body, .card-title, .sh-left, .sh-right, .welcome-title, .status-clock, .status-date { font-family: "Inter", sans-serif !important; font-weight: 500 !important; letter-spacing: -0.01em; }' +
+  'h1, h2, .sh-right, .status-clock { font-weight: 600 !important; }' +
+  '#cardDev, #cardDev * { font-family: "JetBrains Mono", monospace !important; font-weight: 400 !important; }';
+document.head.appendChild(cleanCss);
+
+const bScheme = document.querySelector('.building-scheme');
+if (bScheme) {
+  bScheme.outerHTML = '<svg width="96" height="54" viewBox="0 0 96 54" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="14" y="10" width="68" height="40" rx="2"/><line x1="10" y1="10" x2="86" y2="10"/><line x1="8" y1="50" x2="88" y2="50"/><rect x="43" y="39" width="10" height="11"/><path d="M21 16h6v5h-6zM32 16h6v5h-6zM45 16h6v5h-6zM58 16h6v5h-6zM69 16h6v5h-6zM21 25h6v5h-6zM32 25h6v5h-6zM45 25h6v5h-6zM58 25h6v5h-6zM69 25h6v5h-6zM21 34h6v5h-6zM32 34h6v5h-6zM58 34h6v5h-6zM69 34h6v5h-6z"/></svg>';
+}
+/* ФИНАЛЬНАЯ ПОЛИРОВКА: строгие векторные иконки, выбор любого MP3 и окно для Арканоида */
+(function polishSite() {
+  const svgIcons = {
+    cardWelcome: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 3v18M3 12h18"/></svg>',
+    cardProject: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>',
+    cardDev: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00ff41" stroke-width="2"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>',
+    cardFeatures: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
+    cardUpdates: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>',
+    cardRoadmap: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg>'
+  };
+  Object.keys(svgIcons).forEach(function(id) {
+    const el = document.querySelector('#' + id + ' .sh-center');
+    if (el) el.innerHTML = svgIcons[id];
+  });
+
+  // 1. Добавляем выбор любого локального MP3 в плеер без переименования
+  const guide = document.querySelector('.mp3-guide');
+  if (guide) {
+    guide.innerHTML = '<label style="display:block;text-align:center;background:#0284c7;color:#fff;padding:8px;border-radius:10px;cursor:pointer;font-weight:600;">📂 Выбрать свой MP3 с компьютера<input type="file" accept="audio/*" style="display:none;" onchange="loadLocalMp3(this)"></label>';
+  }
+
+  // 2. Добавляем ярлык и окно для игры Арканоид (файл arkanoid.html в папке okna)
+  const apps = document.querySelector('.apps-row');
+  const scr = document.getElementById('iphoneScreen');
+  if (apps && scr && !document.getElementById('gameAppIcon')) {
+    const sc = document.createElement('div');
+    sc.className = 'app-shortcut';
+    sc.id = 'gameAppIcon';
+    sc.onclick = function() { openApp('gameModal'); };
+    sc.innerHTML = '<div class="app-icon-glass"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4M8 10v4M15 11h.01M18 13h.01"/></svg></div><span class="app-label">Арканоид</span>';
+    apps.appendChild(sc);
+
+    const gm = document.createElement('div');
+    gm.className = 'app-window';
+    gm.id = 'gameModal';
+    gm.style.padding = '50px 10px 24px';
+    gm.innerHTML = '<div class="app-win-header" style="padding:0 10px 8px;"><span class="app-win-title">Арканоид</span><button class="app-close-btn" onclick="document.getElementById(\'gameModal\').classList.remove(\'open\')">Готово</button></div><iframe src="arkanoid.html" style="width:100%;flex:1;border:none;border-radius:18px;background:#05070a;"></iframe>';
+    scr.appendChild(gm);
+    if (typeof initDragAndDrop === 'function') initDragAndDrop();
+  }
+})();
+
+function loadLocalMp3(input) {
+  if (!input.files || !input.files[0]) return;
+  const file = input.files[0];
+  audioEl.src = URL.createObjectURL(file);
+  document.getElementById('mwTitle').textContent = file.name.replace(/\.[^/.]+$/, '');
+  document.getElementById('mwArtist').textContent = 'Локальный трек';
+  isPlaying = true;
+  audioEl.play();
+  renderMusicUI();
+}
+/* ЧИСТКА И АПГРЕЙД: Консоль сверху, День/Ночь без эмодзи, горизонтальные карточки и стильные шрифты */
+const f2 = document.createElement('link'); f2.rel = 'stylesheet';
+f2.href = 'https://googleapis.com';
+document.head.appendChild(f2);
+
+const st2 = document.createElement('style');
+st2.textContent =
+  'body, .card-text, .app-label { font-family: "Plus Jakarta Sans", sans-serif !important; }' +
+  'h1, h2, .sh-left, .sh-right, .status-clock, .status-date { font-family: "Outfit", sans-serif !important; }' +
+  '#cardDev { order: -10; background: #030a05 !important; border: 1.5px solid #00ff41 !important; box-shadow: 0 0 28px rgba(0,255,65,0.28), inset 0 0 18px rgba(0,255,65,0.12) !important; }' +
+  '#cardDev, #cardDev * { font-family: "JetBrains Mono", monospace !important; color: #00ff41 !important; }' +
+  '.h-scroll { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 6px; scroll-snap-type: x mandatory; }' +
+  '.h-card { min-width: 215px; scroll-snap-align: start; background: rgba(255,255,255,0.5); border: 1px solid rgba(100,116,139,0.22); border-radius: 14px; padding: 10px; flex-shrink: 0; font-size: 12px; }' +
+  'body.night-theme .h-card { background: rgba(15,23,42,0.65); border-color: rgba(255,255,255,0.12); }' +
+  '.shot-slot { height: 68px; border-radius: 9px; border: 1px dashed var(--accent); display: flex; align-items: center; justify-content: center; font-size: 10px; opacity: 0.75; margin-bottom: 7px; background: rgba(0,0,0,0.12); }' +
+  '.c-dots-bar { display: flex; justify-content: center; gap: 6px; margin-top: 8px; } .c-dots-bar span { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); opacity: 0.35; cursor: pointer; } .c-dots-bar span.on { opacity: 1; transform: scale(1.25); }' +
+  '.page-dots-pill { flex-direction: column !important; gap: 4px !important; } .dots-cluster span { display: inline-block !important; animation: dotHop 1.8s infinite ease-in-out; } .dots-cluster span:nth-child(2){animation-delay:.25s} .dots-cluster span:nth-child(3){animation-delay:.5s}' +
+  '@keyframes dotHop { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-2.5px)} }';
+document.head.appendChild(st2);
+
+// 1. Возвращаем чистые День и Ночь без эмодзи и 4 фаз
+document.querySelectorAll('.sky-fx-layer').forEach(function(el) { el.remove(); });
+applySkyPhase = function(idx) {
+  isDayMode = (idx % 2 === 0);
+  const img = isDayMode ? 'day.png' : 'night.png';
+  document.body.classList.toggle('night-theme', !isDayMode);
+  document.getElementById('iphoneScreen').style.backgroundImage = "url('" + img + "')";
+  document.getElementById('siteBg').style.backgroundImage = "url('" + img + "')";
+  const ci = document.getElementById('cardHouseImg'); if (ci) ci.src = img;
+  const ee = document.getElementById('skyEmoji'); if (ee) ee.innerHTML = '<span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:' + (isDayMode ? '#facc15' : '#38bdf8') + '"></span>';
+  const sl = document.getElementById('skyLabel'); if (sl) sl.textContent = isDayMode ? 'День в Окнах' : 'Ночь в Окнах';
+};
+toggleSkyManual = function() { applySkyPhase(isDayMode ? 1 : 0); };
+applySkyPhase(new Date().getHours() >= 7 && new Date().getHours() < 20 ? 0 : 1);
+
+// 2. Перестраиваем Консоль разработчика на самый верх и делаем горизонтальные карточки
+const devCard = document.getElementById('cardDev');
+if (devCard) {
+  devCard.querySelector('.sh-left').textContent = 'SYSTEM';
+  devCard.querySelector('.sh-right').textContent = 'Консоль разработчика';
+  devCard.insertAdjacentHTML('beforeend', '<div class="c-dots-bar"><span class="on"></span><span></span></div>');
+}
+const projCard = document.getElementById('cardProject');
+if (projCard && !projCard.querySelector('.c-dots-bar')) projCard.insertAdjacentHTML('beforeend', '<div class="c-dots-bar"><span class="on"></span><span></span></div>');
+
+const rCol = document.getElementById('rightColumn');
+if (rCol) {
+  rCol.innerHTML =
+    '<div class="glass-card tint-violet" id="cardFeatures"><div class="split-header"><span class="sh-left">Фишки</span><span class="sh-center">✦</span><span class="sh-right">ИИнтерактивы</span></div>' +
+    '<div class="h-scroll"><div class="h-card"><strong>№1. Dynamic Island</strong><p style="margin-top:4px">Живой статус online, таймер и смена дня и ночи по клику.</p></div>' +
+    '<div class="h-card"><strong>№2. Смена суток</strong><p style="margin-top:4px">Автопереключение обоев и темы сайта в 07:00 и 20:00.</p></div>' +
+    '<div class="h-card"><strong>№3. Консоль</strong><p style="margin-top:4px">Полное отключение всех анимаций интерфейса одним тумблером.</p></div></div>' +
+    '<div class="c-dots-bar"><span class="on"></span><span></span><span></span></div></div>' +
+
+    '<div class="glass-card tint-amber" id="cardUpdates"><div class="split-header"><span class="sh-left">История</span><span class="sh-center">◈</span><span class="sh-right">Updates</span></div>' +
+    '<div class="h-scroll">' +
+    '<div class="h-card"><div class="shot-slot">Место под скрин v0.0</div><strong>v0.0 — Старт</strong><p style="margin-top:3px">Первая страница приветствия и идея будущего сайта.</p></div>' +
+    '<div class="h-card"><div class="shot-slot">Место под скрин v0.1</div><strong>v0.1 — Конструктор</strong><p style="margin-top:3px">Перевод страницы в визуальный каркас и первые блоки.</p></div>' +
+    '<div class="h-card"><div class="shot-slot">Место под скрин v0.2</div><strong>v0.2 — GitHub</strong><p style="margin-top:3px">Публикация живого сайта в интернет и настройка обоев.</p></div>' +
+    '<div class="h-card"><div class="shot-slot">Место под скрин v0.3</div><strong>v0.3 — iPhone и Виджеты</strong><p style="margin-top:3px">Корпус iPhone 17, Dynamic Island, часы, календарь и плеер.</p></div></div>' +
+    '<div class="c-dots-bar"><span class="on"></span><span></span><span></span><span></span></div></div>' +
+
+    '<div class="glass-card tint-rose" id="cardRoadmap"><div class="split-header"><span class="sh-left">Вектор</span><span class="sh-center">❖</span><span class="sh-right">Roadmap</span></div>' +
+    '<div class="h-scroll">' +
+    '<div class="h-card"><strong>Плеер и треки</strong><p style="margin-top:4px">Подключение облачного хранилища для часовых миксов.</p></div>' +
+    '<div class="h-card"><strong>Игра Арканоид</strong><p style="margin-top:4px">Доработка звука и графики внутри окна iPhone.</p></div>' +
+    '<div class="h-card"><strong>Рисовалка Paint</strong><p style="margin-top:4px">Холст с кистями и сохранением рисунка в PNG.</p></div>' +
+    '<div class="h-card"><strong>Ретро-чат</strong><p style="margin-top:4px">Отдельный модуль общения и личных заметок.</p></div></div>' +
+    '<div class="c-dots-bar"><span class="on"></span><span></span><span></span><span></span></div></div>';
+}
+/* ОБНОВЛЕНИЕ: Шрифты Unbounded + Golos Text, переключение по точкам (10 сек), векторные иконки и капсула */
+const f3 = document.createElement('link'); f3.rel = 'stylesheet';
+f3.href = 'https://googleapis.com';
+document.head.appendChild(f3);
+
+const st3 = document.createElement('style');
+st3.textContent =
+  'body, .card-text, .app-label, .h-card { font-family: "Golos Text", sans-serif !important; }' +
+  'h1, h2, .sh-left, .sh-right, .status-clock, .status-date { font-family: "Unbounded", sans-serif !important; font-size: 11px !important; }' +
+  '.welcome-title { font-size: 15px !important; }' +
+  '#cardDev { order: 99 !important; } #cardDev, #cardDev * { font-family: "Fira Code", monospace !important; }' +
+  '.h-scroll { overflow: hidden !important; display: block !important; } .h-card { display: none; width: 100%; } .h-card.active { display: block; animation: fadeSlide .35s ease; }' +
+  '.v-eye { animation: vBlink 3s infinite; } @keyframes vBlink { 0%,90%,100%{transform:scaleY(1)} 95%{transform:scaleY(0.15)} }' +
+  '.v-zzz { animation: vFloat 2.4s infinite ease-in-out; } @keyframes vFloat { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-2.5px)} }';
+document.head.appendChild(st3);
+
+// 1. Возвращаем заголовки карточек и убираем схемы из Фишек сайта
+const fixHeaders = { cardWelcome: ['Портал', 'OKNA'], cardProject: ['О проекте', 'Сайт ОКНА'], cardFeatures: ['Фишки сайта', 'ИИнтерактивы'], cardUpdates: ['Updates', 'История'], cardRoadmap: ['Roadmap', 'Планы'], cardDev: ['Система', 'Консоль разработчика'] };
+Object.keys(fixHeaders).forEach(function(id) {
+  const c = document.getElementById(id); if (!c) return;
+  c.querySelector('.sh-left').textContent = fixHeaders[id][0];
+  c.querySelector('.sh-right').textContent = fixHeaders[id][1];
+});
+const featScroll = document.querySelector('#cardFeatures .h-scroll');
+if (featScroll) {
+  featScroll.innerHTML =
+    '<div class="h-card active"><strong>№1. Dynamic Island</strong><p style="margin-top:4px">Статус online, живой обратный отсчёт и смена суток по клику.</p></div>' +
+    '<div class="h-card"><strong>№2. Смена суток во дворе</strong><p style="margin-top:4px">Плавное переключение дня и ночи каждые 10 секунд и по расписанию.</p></div>' +
+    '<div class="h-card"><strong>№3. Консоль разработчика</strong><p style="margin-top:4px">Тумблер мгновенного отключения и включения всех анимаций сайта.</p></div>';
+}
+
+// 2. Улучшенные векторные иконки в заголовках карточек
+const proIcons = {
+  cardWelcome: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 3v18M3 12h18"/><circle cx="16.5" cy="7.5" r="1.5" fill="currentColor"/></svg>',
+  cardProject: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10l9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>',
+  cardFeatures: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"/></svg>',
+  cardUpdates: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>',
+  cardRoadmap: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>',
+  cardDev: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00ff41" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="3"/><polyline points="7 10 10 13 7 16"/><line x1="12" y1="16" x2="17" y2="16"/></svg>'
+};
+Object.keys(proIcons).forEach(function(id) { const el = document.querySelector('#' + id + ' .sh-center'); if (el) el.innerHTML = proIcons[id]; });
+
+// 3. Переключение окошек карточек по точкам и каждые 10 секунд (без полосы прокрутки)
+document.querySelectorAll('.glass-card').forEach(function(card) {
+  const items = card.querySelectorAll('.h-card');
+  const dots = card.querySelectorAll('.c-dots-bar span');
+  if (!items.length || !dots.length) return;
+  let idx = 0;
+  function showIdx(n) {
+    idx = n % items.length;
+    items.forEach(function(it, i) { it.classList.toggle('active', i === idx); });
+    dots.forEach(function(d, i) { d.classList.toggle('on', i === idx); });
+  }
+  showIdx(0);
+  dots.forEach(function(d, i) { d.onclick = function() { showIdx(i); }; });
+  setInterval(function() { if (animationsEnabled) showIdx(idx + 1); }, 10000);
+});
+
+// 4. Анимированные векторные Глаз (День) и Zzz (Ночь) в капсуле + автосмена двора раз в 10 секунд
+const origSky = applySkyPhase;
+applySkyPhase = function(idx) {
+  origSky(idx);
+  const ee = document.getElementById('skyEmoji');
+  if (ee) {
+    ee.innerHTML = isDayMode
+      ? '<svg class="v-eye" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#facc15" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3" fill="#facc15"/></svg>'
+      : '<svg class="v-zzz" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"><path d="M4 14h6l-6 6h6M13 6h7l-7 7h7"/></svg>';
+  }
+};
+applySkyPhase(isDayMode ? 0 : 1);
+setInterval(function() { if (animationsEnabled) applySkyPhase(isDayMode ? 1 : 0); }, 10000);
+
+// 5. Индикатор страниц внизу экрана: 1 точка -> 2 точки -> 3 точки
+const dotsEl = [document.getElementById('pDot0'), document.getElementById('pDot1'), document.getElementById('pDot2')];
+function renderPageIndicator(p) {
+  dotsEl.forEach(function(d, i) { if (d) { d.style.display = (i <= p) ? 'inline-block' : 'none'; d.classList.toggle('active', i <= p); } });
+  const w = document.getElementById('pWord0'); if (w) w.textContent = ['Виджеты', 'Приложения', 'Папки'][p];
+}
+renderPageIndicator(0);
+cyclePageDots = function() { curSinglePage = (curSinglePage + 1) % 3; renderPageIndicator(curSinglePage); };
