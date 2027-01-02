@@ -3,52 +3,111 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>OKNA — личный сайт</title>
-<link rel="stylesheet" href="base.css">
-<link rel="stylesheet" href="iphone.css">
-<link rel="stylesheet" href="widgets.css">
+<title>OKNA — Веб-система</title>
+<link href="https://googleapis.com" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="site-bg" id="siteBg"></div>
-<div class="layout">
-  <div class="side-column">
-    <div class="glass-card tint-blue" id="cardWelcome" style="text-align:center;">
-      <button class="expand-card-btn" onclick="expandCard(this)">⤢</button>
-      <div class="split-header"><span class="sh-left">Портал</span><span class="sh-center">👋</span><span class="sh-right">v0.7</span></div>
-      <div class="card-slide active"><div class="nokia-logo">OKNA</div><h1 class="welcome-title">Привет, это мой вайбкодинг сайт!</h1><p class="card-text">Добро пожаловать в авторскую веб-систему.</p></div>
-      <div class="card-slide"><p class="card-text">Здесь тестируются визуальные идеи iOS и Android, виджеты и мини-приложения.</p></div>
-      <div class="card-mini-nav"><span class="c-dot active" onclick="setCardSlide('cardWelcome', 0)"></span><span class="c-dot" onclick="setCardSlide('cardWelcome', 1)"></span></div>
+<div class="bg-layer" id="siteBg"></div>
+<div class="grid-wrap" id="mainGrid">
+
+  <!-- 1. ПОРТАЛ -->
+  <div class="card c-blue" id="cardPortal">
+    <div class="c-head"><span class="ico a-spin" data-i="portal"></span><div class="c-title"><b>ПОРТАЛ</b> <i>главная</i></div><button class="z-btn" onclick="openModal('cardPortal')">⤢</button></div>
+    <div class="logo-big">OKNA</div>
+    <p class="c-txt">Авторская стеклянная веб-система: виджеты, музыка, мини-игры и визуальные эксперименты.</p>
+  </div>
+
+  <!-- 2. DYNAMIC ISLAND -->
+  <div class="card c-indigo" id="cardIsland">
+    <div class="c-head"><span class="ico a-pulse" data-i="island"></span><div class="c-title"><b>ОСТРОВ</b> <i>Day / Night</i></div></div>
+    <div class="island-pill" onclick="toggleSkyManual()">
+      <span class="online-dot" id="onlineDot"></span>
+      <span class="sky-vec" id="skyVec"></span>
+      <span class="island-timer" id="islandTimer">00:00:00</span>
     </div>
-    <div class="glass-card tint-teal" id="cardProject">
-      <button class="expand-card-btn" onclick="expandCard(this)">⤢</button>
-      <div class="split-header"><span class="sh-left">О проекте</span><span class="sh-center">🪟</span><span class="sh-right">Сайт ОКНА</span></div>
-      <div class="card-slide active"><div class="slider-box" id="sliderBox" onclick="openLightbox()"><img id="cardHouseImg" src="day.png" alt="Вид"><div class="slider-dots" onclick="event.stopPropagation()"><span class="dot active" id="dot0" onclick="setSlide(0)"></span><span class="dot" id="dot1" onclick="setSlide(1)"></span></div></div><p class="card-text">Нажми на картинку, чтобы открыть её с плавной сменой суток.</p></div>
-      <div class="card-slide"><p class="card-text">Личный уголок в стиле мобильного рабочего стола. За каждым ярлыком появятся плеер, рисовалка и заметки.</p></div>
-      <div class="card-mini-nav"><span class="c-dot active" onclick="setCardSlide('cardProject', 0)"></span><span class="c-dot" onclick="setCardSlide('cardProject', 1)"></span></div>
-    </div>
-    <div class="glass-card tint-emerald" id="cardDev">
-      <button class="expand-card-btn" onclick="expandCard(this)">⤢</button>
-      <div class="split-header"><span class="sh-left">Система</span><span class="sh-center">⚙️</span><span class="sh-right">Разработчик</span></div>
-      <div class="card-slide active"><p class="card-text">Управление визуальными эффектами и плавностью интерфейса.</p><div class="dev-switch-row" onclick="toggleAllAnimations()"><span style="font-size:12.5px; font-weight:700;" id="devAnimLabel">Анимации: ВКЛ</span><div class="ios-toggle" id="iosToggle"><div class="ios-toggle-knob"></div></div></div></div>
-      <div class="card-slide"><p class="card-text">При отключении останавливаются все переходы, слайдеры и плавный ход стрелки часов.</p></div>
-      <div class="card-mini-nav"><span class="c-dot active" onclick="setCardSlide('cardDev', 0)"></span><span class="c-dot" onclick="setCardSlide('cardDev', 1)"></span></div>
+    <p class="c-txt" style="margin-top:10px;font-size:11.5px;">Статус online, живой обратный отсчёт и смена суток по клику.</p>
+  </div>
+
+  <!-- 3. ОБОИ -->
+  <div class="card c-teal" id="cardWall">
+    <div class="c-head"><span class="ico a-float" data-i="wall"></span><div class="c-title"><b>ОБОИ</b> <i>атмосфера</i></div><button class="z-btn" onclick="openModal('cardWall')">⤢</button></div>
+    <img class="wall-img" id="wallImg" src="day.png" alt="Дворик" onclick="openModal('cardWall')">
+    <div class="wall-tags"><span class="w-tag active" onclick="setWall('day.png',this)">Дворик</span><span class="w-tag" onclick="alert('Тема «Матрица» в разработке')">Матрица</span><span class="w-tag" onclick="alert('Тема «Полёт» в разработке')">Полёт</span></div>
+  </div>
+
+  <!-- 4. ВАРИАНТЫ ВЕРСИЙ (Реалистичный iPhone) -->
+  <div class="card c-cyan" id="cardPhone">
+    <div class="c-head"><span class="ico a-swing" data-i="phone"></span><div class="c-title"><b>ВАРИАНТЫ</b> <i>версий</i></div><button class="z-btn" onclick="openPhoneFull()">⤢</button></div>
+    <div class="iphone-mini" onclick="openPhoneFull()">
+      <div class="ip-bezel"><div class="ip-scr" id="miniIpScr"><div class="ip-isl">● online</div><div class="ip-clk" id="miniIpClk">00:00</div><div class="ip-dock">iPhone • Нажми</div></div></div>
     </div>
   </div>
-  <div class="iphone-stage">
-    <div class="iphone17-body">
-      <div class="antenna-line ant-tl"></div><div class="antenna-line ant-tr"></div><div class="antenna-line ant-bl"></div><div class="antenna-line ant-br"></div>
-      <div class="hw-btn hw-action"></div><div class="hw-btn hw-vol-up"></div><div class="hw-btn hw-vol-down"></div><div class="hw-btn hw-power"></div>
-      <div class="iphone17-bezel"><div class="earpiece-slit"></div><div class="iphone17-screen" id="iphoneScreen"><div class="screen-glare"></div><div class="screen-top-shade"></div>
-        <div class="ios-status-bar"><div class="status-clock" id="liveClock">00:00</div><div class="dynamic-island" id="timeBadge" onclick="toggleSkyManual()"><div class="island-compact"><span class="neon-dot-wrap"><span class="neon-dot-core"></span></span><span id="skyEmoji" class="emoji-anim emoji-sleep">💤</span><span class="typing-dots"><span></span><span></span><span></span></span></div><div class="island-expanded"><span class="neon-dot-wrap"><span class="neon-dot-core"></span></span><span class="online-text">online</span><span id="skyLabel">Ночь в Окнах</span><span class="island-countdown" id="islandTimer">00:00:00</span></div></div><div class="status-date" id="liveDate">-- ---, --</div></div>
-        <div class="home-grid"><div class="widgets-row"><div class="glass-widget" onclick="openApp('clockModal')"><div class="analog-face"><span class="clock-num num-12">12</span><span class="clock-num num-3">3</span><span class="clock-num num-6">6</span><span class="clock-num num-9">9</span><div class="hand hand-hour" id="hourHand"></div><div class="hand hand-min" id="minHand"></div><div class="hand hand-sec" id="secHand"></div><div class="clock-center-dot"></div></div></div><div class="glass-widget cal-month-widget" onclick="openApp('calModal')"><div class="cal-w-title" id="calMiniTitle">Декабрь</div><div class="cal-w-mini-grid" id="calMiniGrid"></div></div></div><div class="apps-row"><div class="app-shortcut" onclick="openApp('clockModal')"><div class="app-icon-glass">🕒</div><span class="app-label">Часы</span></div><div class="app-shortcut" onclick="openApp('calModal')"><div class="app-icon-glass">📅</div><span class="app-label">Календарь</span></div></div></div>
-        <div class="screen-bottom-area"><div class="page-dots-pill" onclick="cyclePageDots()"><div class="dots-cluster"><span class="active" id="pDot0"></span><span id="pDot1"></span><span id="pDot2"></span></div><div class="page-words-sub"><span class="active" id="pWord0">Виджеты</span><span id="pWord1">Apps</span><span id="pWord2">Папки</span></div></div><div class="ios-glass-dock"><span class="dock-placeholder-text">Док-панель для будущих ярлыков</span></div><div class="ios-home-bar"><span></span></div></div>
-        <div class="app-window" id="clockModal"><div class="app-win-header"><span class="app-win-title">🕒 Часы</span><button class="app-close-btn" onclick="closeAllApps()">Готово</button></div><div class="clock-app-body"><div class="digital-big" id="digitalBigClock">00:00:00</div><div class="sw-box"><div style="font-size:12px; color:#cbd5e1;">Секундомер</div><div class="sw-time" id="swDisplay">00:00</div><div class="sw-btns"><button class="sw-btn" onclick="startStopwatch()">Старт</button><button class="sw-btn reset" onclick="resetStopwatch()">Сброс</button></div></div></div></div>
-        <div class="app-window" id="calModal"><div class="app-win-header"><span class="app-win-title">📅 Календарь</span><button class="app-close-btn" onclick="closeAllApps()">Готово</button></div><div class="cal-app-body"><div class="cal-month-head" id="calMonthHead">Декабрь 2026</div><div class="cal-grid" id="calGrid"></div></div></div>
-      </div></div>
-    </div><div class="iphone-floor-shadow"></div>
+
+  <!-- 5. ЧАСЫ (Аналоговые + Мир/Таймер/Секундомер) -->
+  <div class="card c-amber" id="cardClock">
+    <div class="c-head"><span class="ico a-spin" data-i="clock"></span><div class="c-title"><b>ЧАСЫ</b> <i>время и мир</i></div><button class="z-btn" onclick="openClockFull()">⤢</button></div>
+    <div class="analog-box" onclick="openClockFull()">
+      <div class="a-face"><div class="hand h-hr" id="hHr"></div><div class="hand h-mn" id="hMn"></div><div class="hand h-sc" id="hSc"></div><div class="h-dot"></div></div>
+      <div class="c-date" id="cDate">-- ---, --</div>
+    </div>
   </div>
-  <div class="side-column" id="rightColumn"></div>
+
+  <!-- 6. КАЛЕНДАРЬ -->
+  <div class="card c-rose" id="cardCal">
+    <div class="c-head"><span class="ico a-pulse" data-i="cal"></span><div class="c-title"><b>КАЛЕНДАРЬ</b> <i>месяц</i></div><button class="z-btn" onclick="openModal('cardCal')">⤢</button></div>
+    <div class="cal-m" id="calM">ЯНВАРЬ</div>
+    <div class="cal-g" id="calG"></div>
+  </div>
+
+  <!-- 7. ПЛЕЕР -->
+  <div class="card c-violet" id="cardPlayer">
+    <div class="c-head"><span class="ico a-swing" data-i="music"></span><div class="c-title"><b>ПЛЕЕР</b> <i>аудио</i></div><button class="z-btn" onclick="openPlayerFull()">⤢</button></div>
+    <div class="pl-box"><div class="pl-art">🎵</div><div class="pl-meta"><div class="pl-t" id="plTitle">Выбери MP3 с диска</div><div class="pl-a" id="plSub">OKNA Hi-Fi Player</div></div></div>
+    <input type="range" class="pl-seek" id="plSeek" value="0" max="100" oninput="seekAudio(this.value)">
+    <div class="pl-btns"><label class="p-btn">📂 MP3<input type="file" accept="audio/*" hidden onchange="loadAudio(this)"></label><button class="p-btn main" id="playBtn" onclick="toggleAudio()">▶</button><button class="p-btn" onclick="stopAudio()">⏹</button></div>
+  </div>
+
+  <!-- 8. ИГРЫ -->
+  <div class="card c-emerald" id="cardGames">
+    <div class="c-head"><span class="ico a-float" data-i="game"></span><div class="c-title"><b>ИГРЫ</b> <i>аркада</i></div><button class="z-btn" onclick="openGameFull()">⤢</button></div>
+    <p class="c-txt">Тут будут игры:</p>
+    <div class="app-tile" onclick="openGameFull()"><div class="app-ico">🕹️</div><span>Арканоид</span></div>
+  </div>
+
+  <!-- 9. ВИДЕО — МИНИ ГОРОДОК -->
+  <div class="card c-lime" id="cardVideo">
+    <div class="c-head"><span class="ico a-pulse" data-i="video"></span><div class="c-title"><b>ВИДЕО</b> <i>мини городок</i></div><button class="z-btn" onclick="openModal('cardVideo')">⤢</button></div>
+    <div class="vid-stub" onclick="openModal('cardVideo')">▶ Мини городок (скоро)</div>
+  </div>
+
+  <!-- 10. UPDATES -->
+  <div class="card c-amber" id="cardUpdates">
+    <div class="c-head"><span class="ico a-spin" data-i="upd"></span><div class="c-title"><b>UPDATES</b> <i>хроника 10+</i></div><button class="z-btn" onclick="openModal('cardUpdates')">⤢</button></div>
+    <div class="slide-area" id="updSlides"></div>
+    <div class="dots-row" id="updDots"></div>
+  </div>
+
+  <!-- 11. ROADMAP -->
+  <div class="card c-rose" id="cardRoadmap">
+    <div class="c-head"><span class="ico a-float" data-i="map"></span><div class="c-title"><b>ROADMAP</b> <i>планы</i></div><button class="z-btn" onclick="openModal('cardRoadmap')">⤢</button></div>
+    <div class="slide-area" id="rmSlides"></div>
+    <div class="dots-row" id="rmDots"></div>
+  </div>
+
+  <!-- 12. КОНСОЛЬ РАЗРАБОТЧИКА -->
+  <div class="card c-matrix" id="cardDev">
+    <div class="c-head"><span class="ico a-pulse" data-i="dev"></span><div class="c-title"><b>КОНСОЛЬ</b> <i>разработчика • приколы</i></div><span class="sys-tag">СИСТЕМА</span></div>
+    <div class="dev-switches" id="devSwitches"></div>
+  </div>
+
+  <!-- 13. КОРЗИНА -->
+  <div class="card c-slate hidden-card" id="cardTrash">
+    <div class="c-head"><span class="ico a-swing" data-i="trash"></span><div class="c-title"><b>КОРЗИНА</b> <i>мусорка</i></div><button class="z-btn" onclick="openModal('cardTrash')">⤢</button></div>
+    <p class="c-txt">Корзина пуста. Сюда попадают удалённые элементы.</p>
+  </div>
+
 </div>
-<script src="script.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
